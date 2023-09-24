@@ -104,6 +104,7 @@ export function build(locales) {
     lyrTrack.track,
     lyrTrack.pavedTrack,
 
+    lyrRoad.roadBridgeCasing,
     lyrRoad.road,
 
     lyrRail.rail.dashes(),
@@ -132,7 +133,8 @@ export function build(locales) {
     lyrTrack.bridgeCasing,
     lyrTrack.bridgeFill,
 
-    //lyrRoad.road,
+    lyrRoad.roadBridgeKnockout,
+    lyrRoad.road,
 
     lyrTrack.trackBridge,
     lyrTrack.pavedTrackBridge,
