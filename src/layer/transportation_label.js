@@ -15,10 +15,9 @@ const motorwayToTertiary = [
   "busway",
 ];
 const motorwayToMinor = [
-  ...motorwayToSecondary,
-  "tertiary",
-  "minor",
-  "busway",
+  ...motorwayToTertiary,
+  "unclassified",
+  "residential",
   "track",
 ];
 const motorwayToService = [...motorwayToMinor, "service"];
@@ -191,7 +190,7 @@ export const label = {
       3,
       "secondary",
       4,
-      ["tertiary", "minor", "busway"],
+      ["tertiary", "unclassified", "residential", "busway"],
       5,
       6,
     ],
