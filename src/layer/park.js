@@ -1,7 +1,15 @@
 "use strict";
 
-import * as Label from "../constants/label.js";
+import { localizedName } from "@americana/diplomat";
 import * as Color from "../constants/color.js";
+
+const parkStepFilter = [
+  "step",
+  ["zoom"],
+  ["<=", ["get", "rank"], 2], //Only rank 2 (dynamic) to z10
+  10,
+  [">=", ["get", "rank"], 1], //Show all past z10
+];
 
 export const fill = {
   id: "protected-area_fill",
@@ -27,7 +35,7 @@ export const outline = {
 export const label = {
   id: "protected-area_label",
   type: "symbol",
-  filter: ["has", "rank"],
+  filter: parkStepFilter,
   paint: {
     "text-color": Color.parkLabel,
     "text-halo-blur": 1,
@@ -35,7 +43,7 @@ export const label = {
     "text-halo-width": 1,
   },
   layout: {
-    "text-field": Label.localizedName,
+    "text-field": localizedName,
     "text-font": ["Americana-Bold"],
     "text-size": 10,
     "symbol-sort-key": ["get", "rank"],
@@ -51,11 +59,71 @@ export const parkFill = {
   "source-layer": "landcover",
 };
 
+export const cemeteryFill = {
+  id: "cemetery-fill",
+  type: "fill",
+  filter: ["==", "class", "cemetery"],
+  paint: {
+    "fill-color": Color.cemeteryFill,
+  },
+  layout: {
+    visibility: "visible",
+  },
+  source: "openmaptiles",
+  metadata: {},
+  "source-layer": "landuse",
+};
+
+export const pitchFill = {
+  id: "pitch-fill",
+  type: "fill",
+  filter: ["==", "class", "pitch"],
+  paint: {
+    "fill-color": Color.pitchFill,
+  },
+  layout: {
+    visibility: "visible",
+  },
+  source: "openmaptiles",
+  metadata: {},
+  "source-layer": "landuse",
+};
+
 export const parkOutline = {
   ...outline,
   id: "park_outline",
   filter: ["==", ["get", "subclass"], "park"],
   "source-layer": "landcover",
+};
+
+export const cemeteryOutline = {
+  id: "cemetery-outline",
+  type: "line",
+  filter: ["==", "class", "cemetery"],
+  paint: {
+    "line-color": Color.cemeteryOutline,
+  },
+  layout: {
+    visibility: "visible",
+  },
+  source: "openmaptiles",
+  metadata: {},
+  "source-layer": "landuse",
+};
+
+export const pitchOutline = {
+  id: "pitch-outline",
+  type: "line",
+  filter: ["==", "class", "pitch"],
+  paint: {
+    "line-color": Color.pitchOutline,
+  },
+  layout: {
+    visibility: "visible",
+  },
+  source: "openmaptiles",
+  metadata: {},
+  "source-layer": "landuse",
 };
 
 export const parkLabel = {
@@ -70,4 +138,6 @@ export const legendEntries = [
     description: "Park",
     layers: [fill.id, outline.id, parkFill.id, parkOutline.id],
   },
+  { description: "Cemetery", layers: [cemeteryFill.id, cemeteryOutline.id] },
+  { description: "Sports field", layers: [pitchFill.id, pitchOutline.id] },
 ];

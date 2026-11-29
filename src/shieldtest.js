@@ -8,6 +8,7 @@ import {
   networkPredicate,
   routeParser,
 } from "./js/shield_format.js";
+import { debugOptions } from "./debug_config.js";
 
 var getUrl = window.location;
 var baseUrl = getUrl.protocol + "//" + getUrl.host + getUrl.pathname;
@@ -27,6 +28,7 @@ export const map = (window.map = new maplibregl.Map({
 const shields = ShieldDef.loadShields();
 
 const shieldRenderer = new ShieldRenderer(shields, routeParser)
+  .debugOptions(debugOptions)
   .filterImageID(shieldPredicate)
   .filterNetwork(networkPredicate)
   .renderOnMaplibreGL(map);
@@ -43,7 +45,7 @@ let networks = [
   "default",
 
   // Circles, pills, ovals
-  "NZ:WRR",
+  "VE:L:ZU",
   "US:DE",
   "CA:MB:PR",
   "KR:national",
@@ -62,7 +64,7 @@ let networks = [
   "CA:YT",
   "IS",
   "e-road",
-  "pl:motorways",
+  "PL:motorway",
 
   // Basic Angular Shapes
   "CA:ON:secondary",
@@ -71,6 +73,7 @@ let networks = [
   "US:MN:Hennepin:Park_Access",
   "US:PA",
   "US:PA:Turnpike",
+  "PA:national",
 
   "CA:AB:primary",
   "BR",
@@ -92,10 +95,12 @@ let networks = [
   "US:NM:San_Juan:NCM",
   "US:TX:Harris:HCTRA",
   "BR:SP",
+  "za:national",
 
   "JP:prefectural",
   "PK:national",
   "ID:national",
+  "KR:26",
 
   "AU:QLD:MR",
   "GR:motorway",
@@ -121,6 +126,7 @@ let networks = [
   "US:VA",
   "US:PR:primary",
   "HK",
+  "MX:QRO",
   "CA:QC:A",
 
   "NZ:SH",
@@ -130,11 +136,14 @@ let networks = [
   "US:I:Business:Loop",
   "co:national",
   "US:BIA",
+  "US:AZ:Indian",
+  "US:Navajo",
   "US:MT:secondary",
 
   "CA:PE",
   "US:FL:Toll",
   "CA:BC",
+  "MX:MX",
   "IN:NH",
   "PK:motorway",
   "US:US",
@@ -150,14 +159,17 @@ let networks = [
   "US:MP",
   "US:AS",
 
+  "Arab Mashreq International Road Network",
+
   // Fancy Rectangles
   "US:AK",
   "US:ID",
   "US:KY:Parkway",
   "US:MD",
   "US:MN",
+  "US:MN:Business",
   "US:CO",
-  "US:CO:E470",
+  "US:CO:NW",
   "US:DC",
   "US:FL",
   "US:NH",
@@ -201,6 +213,9 @@ let networks = [
 
   "US:SD:Custer:CSP",
 
+  "US:UT:San_Juan",
+  "US:UT:Uintah",
+
   // With banners
   "US:I:Truck",
   "US:I:Express",
@@ -215,6 +230,7 @@ let networks = [
   "US:GA:Connector",
   "US:LA:Business",
   "US:MD:Business",
+  "US:MN:Truck",
   "US:VT:Alternate",
   "US:VT:Truck",
   "US:MO:Spur",
@@ -254,11 +270,15 @@ let refs = [
   "111",
   "281",
   "980",
+  "1610",
+  "2032",
   "H201",
   "480N",
   "A 562",
   "1138-2",
   "A26/A7",
+  "GUA 10D",
+  "SS18var",
 ];
 
 export function getShieldCanvas(network, ref, name) {
@@ -304,6 +324,14 @@ const iterShields = function* () {
     refs: ["QEW"],
   };
   yield {
+    network: "CA:ON:Hamilton:Expressway",
+    names: ["Lincoln M. Alexander Parkway", "Red Hill Valley Parkway"],
+  };
+  yield {
+    network: "CA:ON:Toronto:Expressway",
+    refs: ["DV", "G"],
+  };
+  yield {
     network: "GLCT",
     refs: ["LECT", "LHCT", "LMCT", "LSCT"],
   };
@@ -346,6 +374,10 @@ const iterShields = function* () {
   yield {
     network: "US:NH:Turnpike",
     names: ["Blue Star Turnpike", "Everett Turnpike", "Spaulding Turnpike"],
+  };
+  yield {
+    network: "US:NY:Inner_Loop",
+    names: ["Inner Loop"],
   };
 };
 

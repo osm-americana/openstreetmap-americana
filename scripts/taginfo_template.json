@@ -3,9 +3,9 @@
   "project": {
     "name": "OpenStreetMap Americana",
     "description": "A quintessentially American map style.",
-    "project_url": "https://github.com/ZeLonewolf/openstreetmap-americana/",
+    "project_url": "https://github.com/osm-americana/openstreetmap-americana/",
     "doc_url": "https://wiki.openstreetmap.org/wiki/OpenStreetMap_Americana",
-    "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/doc-img/osm-americana-logo.png",
+    "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/doc-img/osm-americana-logo.svg",
     "contact_name": "Brian Sperlongano",
     "contact_email": "zelonewolf@gmail.com"
   },
@@ -21,7 +21,7 @@
       "object_types": ["node"],
       "description": "Marks the city with a national capital icon.",
       "doc_url": "https://openmaptiles.org/schema/#capital",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/star_nation_capital.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/place_star_in_circle.svg"
     },
     {
       "key": "capital",
@@ -29,7 +29,7 @@
       "object_types": ["node"],
       "description": "Marks the city with a national capital icon.",
       "doc_url": "https://openmaptiles.org/schema/#capital",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/star_nation_capital.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/place_star_in_circle.svg"
     },
     {
       "key": "capital",
@@ -37,7 +37,7 @@
       "object_types": ["node"],
       "description": "Marks the city with a state capital icon.",
       "doc_url": "https://openmaptiles.org/schema/#capital",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/star_state_capital.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/place_star.svg"
     },
     {
       "key": "capital",
@@ -45,7 +45,145 @@
       "object_types": ["node"],
       "description": "Marks the city with a state capital icon.",
       "doc_url": "https://openmaptiles.org/schema/#capital",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/star_state_capital.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/place_star.svg"
+    },
+    {
+      "key": "capital",
+      "value": "5",
+      "object_types": ["node"],
+      "description": "Marks the place with a local capital icon.",
+      "doc_url": "https://openmaptiles.org/schema/#capital",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/place_dot_in_circle.svg"
+    },
+    {
+      "key": "capital",
+      "value": "6",
+      "object_types": ["node"],
+      "description": "Marks the place with a local capital icon.",
+      "doc_url": "https://openmaptiles.org/schema/#capital",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/place_dot_in_circle.svg"
+    },
+    {
+      "key": "boundary",
+      "value": "administrative",
+      "object_types": ["way"],
+      "description": "Administrative boundaries are marked by dashed lines, with different signatures for each value of admin_level.",
+      "doc_url": "https://openmaptiles.org/schema/#boundary"
+    },
+    {
+      "key": "boundary",
+      "value": "aboriginal_lands",
+      "object_types": ["area"],
+      "description": "Aboriginal land areas are shaded tan.",
+      "doc_url": "https://openmaptiles.org/schema/#boundary"
+    },
+    {
+      "key": "admin_level",
+      "value": "2",
+      "object_types": ["way"],
+      "description": "National boundaries are marked by a dashed line with a purple halo.",
+      "doc_url": "https://openmaptiles.org/schema/#boundary"
+    },
+    {
+      "key": "admin_level",
+      "value": "3",
+      "object_types": ["way"],
+      "description": "National boundaries are marked by a dashed line with a purple halo.",
+      "doc_url": "https://openmaptiles.org/schema/#boundary"
+    },
+    {
+      "key": "admin_level",
+      "value": "4",
+      "object_types": ["way"],
+      "description": "State boundaries are marked by a dashed line with a purple halo.",
+      "doc_url": "https://openmaptiles.org/schema/#boundary"
+    },
+    {
+      "key": "admin_level",
+      "value": "5",
+      "object_types": ["way"],
+      "description": "Regional boundaries are marked by a dashed line with a purple halo.",
+      "doc_url": "https://openmaptiles.org/schema/#boundary"
+    },
+    {
+      "key": "admin_level",
+      "value": "6",
+      "object_types": ["way"],
+      "description": "County boundaries are marked by a dashed line.",
+      "doc_url": "https://openmaptiles.org/schema/#boundary"
+    },
+    {
+      "key": "admin_level",
+      "value": "8",
+      "object_types": ["way"],
+      "description": "Municipal boundaries are marked by a dashed line.",
+      "doc_url": "https://openmaptiles.org/schema/#boundary"
+    },
+    {
+      "key": "place",
+      "value": "continent",
+      "object_types": ["node"],
+      "description": "Continents are labeled in capital letters.",
+      "doc_url": "https://openmaptiles.org/schema/#place"
+    },
+    {
+      "key": "place",
+      "value": "country",
+      "object_types": ["node"],
+      "description": "Countries are labeled in mixed case.",
+      "doc_url": "https://openmaptiles.org/schema/#place"
+    },
+    {
+      "key": "place",
+      "value": "state",
+      "object_types": ["node"],
+      "description": "States are labeled in capital letters.",
+      "doc_url": "https://openmaptiles.org/schema/#place"
+    },
+    {
+      "key": "place",
+      "value": "city",
+      "object_types": ["node"],
+      "description": "Cities are marked with a dot.",
+      "doc_url": "https://openmaptiles.org/schema/#place",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/place_dot.svg"
+    },
+    {
+      "key": "place",
+      "value": "town",
+      "object_types": ["node"],
+      "description": "Towns are marked with a dot.",
+      "doc_url": "https://openmaptiles.org/schema/#place",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/place_dot.svg"
+    },
+    {
+      "key": "place",
+      "value": "village",
+      "object_types": ["node"],
+      "description": "Villages are marked with a dot.",
+      "doc_url": "https://openmaptiles.org/schema/#place",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/place_dot.svg"
+    },
+    {
+      "key": "place",
+      "value": "suburb",
+      "object_types": ["node"],
+      "description": "Suburbs are labeled in capital letters.",
+      "doc_url": "https://openmaptiles.org/schema/#place"
+    },
+    {
+      "key": "place",
+      "value": "quarter",
+      "object_types": ["node"],
+      "description": "Quarters are labeled in capital letters.",
+      "doc_url": "https://openmaptiles.org/schema/#place"
+    },
+    {
+      "key": "place",
+      "value": "neighbourhood",
+      "object_types": ["node"],
+      "description": "Neighborhoods are labeled in capital letters.",
+      "doc_url": "https://openmaptiles.org/schema/#place"
     },
     {
       "key": "disputed",
@@ -129,7 +267,7 @@
       "object_types": ["node", "area"],
       "description": "Military air bases are marked by a fighter jet.",
       "doc_url": "https://openmaptiles.org/schema/#class",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_military_plane.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_military_plane.svg"
     },
     {
       "key": "aerodrome:type",
@@ -144,7 +282,7 @@
       "object_types": ["node", "area"],
       "description": "Military air bases are marked by a fighter jet.",
       "doc_url": "https://openmaptiles.org/schema/#class",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_military_plane.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_military_plane.svg"
     },
     {
       "key": "military",
@@ -152,7 +290,7 @@
       "object_types": ["node", "area"],
       "description": "Military air bases are marked by a fighter jet.",
       "doc_url": "https://openmaptiles.org/schema/#class",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_military_plane.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_military_plane.svg"
     },
     {
       "key": "aerialway",
@@ -384,12 +522,40 @@
       "doc_url": "https://openmaptiles.org/schema/#water"
     },
     {
+      "key": "natural",
+      "value": "peak",
+      "object_types": ["node"],
+      "description": "Mountain peaks are marked with a triangle icon.",
+      "doc_url": "https://openmaptiles.org/schema/#mountain_peak"
+    },
+    {
+      "key": "natural",
+      "value": "volcano",
+      "object_types": ["node"],
+      "description": "Mountain peaks are rendered with a triangle icon.",
+      "doc_url": "https://openmaptiles.org/schema/#mountain_peak"
+    },
+    {
+      "key": "ele",
+      "object_types": ["node"],
+      "description": "Elevations of mountain peaks are displayed in local units.",
+      "doc_url": "https://openmaptiles.org/schema/#mountain_peak"
+    },
+    {
       "key": "amenity",
       "value": "fuel",
       "object_types": ["node", "area"],
       "description": "Fuel stations are marked by an icon representing a gas pump.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_fuel.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_fuel.svg"
+    },
+    {
+      "key": "amenity",
+      "value": "charging_station",
+      "object_types": ["node", "area"],
+      "description": "Electric vehicle charging stations are marked by an icon representing a vehicle charging cable and plug.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_charging_station.svg"
     },
     {
       "key": "amenity",
@@ -397,7 +563,15 @@
       "object_types": ["node", "area"],
       "description": "Schools are marked by an icon representing a schoolhouse with a triangular flag raised above it.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_school.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_school.svg"
+    },
+    {
+      "key": "amenity",
+      "value": "taxi",
+      "object_types": ["node", "area"],
+      "description": "Taxi stands are marked by an icon representing the front view of a taxi cab.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_taxi.svg"
     },
     {
       "key": "amenity",
@@ -405,7 +579,7 @@
       "object_types": ["node", "area"],
       "description": "Schools are marked by an icon representing a schoolhouse with a triangular flag raised above it.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_school.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_school.svg"
     },
     {
       "key": "amenity",
@@ -413,7 +587,7 @@
       "object_types": ["node", "area"],
       "description": "Colleges are marked by an icon representing a mortarboard cap.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_mortarboard.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_mortarboard.svg"
     },
     {
       "key": "amenity",
@@ -421,7 +595,7 @@
       "object_types": ["node", "area"],
       "description": "Colleges are marked by an icon representing a mortarboard cap.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_mortarboard.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_mortarboard.svg"
     },
     {
       "key": "amenity",
@@ -429,7 +603,7 @@
       "object_types": ["node", "area"],
       "description": "Cafes are marked by an icon representing a coffee cup.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_coffee_cup.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_coffee_cup.svg"
     },
     {
       "key": "amenity",
@@ -437,7 +611,7 @@
       "object_types": ["node", "area"],
       "description": "Bars are marked by an icon representing a martini glass.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_martini_glass.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_martini_glass.svg"
     },
     {
       "key": "amenity",
@@ -445,7 +619,31 @@
       "object_types": ["node", "area"],
       "description": "Bars are marked by an icon representing a martini glass.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_martini_glass.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_martini_glass.svg"
+    },
+    {
+      "key": "amenity",
+      "value": "restaurant",
+      "object_types": ["node", "area"],
+      "description": "Restaurants are marked by an icon representing a knife and fork.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_restaurant.svg"
+    },
+    {
+      "key": "amenity",
+      "value": "fast_food",
+      "object_types": ["node", "area"],
+      "description": "Restaurants are marked by an icon representing a knife and fork.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_restaurant.svg"
+    },
+    {
+      "key": "amenity",
+      "value": "food_court",
+      "object_types": ["node", "area"],
+      "description": "Food courts are marked by an icon representing a knife and fork inscribed in a circle.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_restaurant_circle.svg"
     },
     {
       "key": "amenity",
@@ -453,7 +651,7 @@
       "object_types": ["node", "area"],
       "description": "Hospitals are marked by a white letter 'H' in a blue shield.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_hospital.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_hospital.svg"
     },
     {
       "key": "amenity",
@@ -461,7 +659,7 @@
       "object_types": ["node", "area"],
       "description": "Medical offices are marked by a white cross in a blue shield.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_health_cross.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_health_cross.svg"
     },
     {
       "key": "amenity",
@@ -469,7 +667,15 @@
       "object_types": ["node", "area"],
       "description": "Police stations are marked by an icon representing a police badge.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_police_shield.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_police_shield.svg"
+    },
+    {
+      "key": "amenity",
+      "value": "fire_station",
+      "object_types": ["node", "area"],
+      "description": "Fire stations are marked by an icon representing a firefighter's badge.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_fire_station.svg"
     },
     {
       "key": "amenity",
@@ -477,7 +683,47 @@
       "object_types": ["node", "area"],
       "description": "City halls are marked by an icon representing a domed building with a rectangular flag raised above it.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_town_hall.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_town_hall.svg"
+    },
+    {
+      "key": "amenity",
+      "value": "post_office",
+      "object_types": ["node", "area"],
+      "description": "Post offices are marked by an icon representing an envelope.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_envelope.svg"
+    },
+    {
+      "key": "tourism",
+      "value": "guest_house",
+      "object_types": ["node", "area"],
+      "description": "Guest houses are marked by an icon representing a person laying in a bed.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_hotel.svg"
+    },
+    {
+      "key": "tourism",
+      "value": "hostel",
+      "object_types": ["node", "area"],
+      "description": "Hostels are marked by an icon representing two people laying in a bunk bed.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_hostel.svg"
+    },
+    {
+      "key": "tourism",
+      "value": "hotel",
+      "object_types": ["node", "area"],
+      "description": "Hotels are marked by an icon representing a person laying in a bed.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_hotel.svg"
+    },
+    {
+      "key": "tourism",
+      "value": "motel",
+      "object_types": ["node", "area"],
+      "description": "Motels are marked by an icon representing a person laying in a bed.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_hotel.svg"
     },
     {
       "key": "tourism",
@@ -485,16 +731,31 @@
       "object_types": ["node", "area"],
       "description": "Museums are marked by an icon representing a Classical columned building.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_museum.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_museum.svg"
     },
-
+    {
+      "key": "tourism",
+      "value": "camp_site",
+      "object_types": ["node", "area"],
+      "description": "Campgrounds are marked by a circled icon representing a tent.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_tent_circle.svg"
+    },
     {
       "key": "amenity",
       "value": "clinic",
       "object_types": ["node", "area"],
       "description": "Medical offices are marked by a white cross in a blue shield.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_health_cross.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_health_cross.svg"
+    },
+    {
+      "key": "amenity",
+      "value": "library",
+      "object_types": ["node", "area"],
+      "description": "Libraries are marked by an icon representing a book.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_book_upright.svg"
     },
     {
       "key": "amenity",
@@ -502,7 +763,7 @@
       "object_types": ["node", "area"],
       "description": "Parking lots are marked by a blue letter 'P'.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_p.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_p.svg"
     },
     {
       "key": "amenity",
@@ -510,7 +771,7 @@
       "object_types": ["node", "area"],
       "description": "Places of worship are marked by a square representing a building, topped with a finial representing the religion for common religions.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_pow_generic.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_pow_generic.svg"
     },
     {
       "key": "amenity",
@@ -518,7 +779,7 @@
       "object_types": ["node", "area"],
       "description": "Bus stations are marked by an icon depicting the front of a bus.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_bus.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_bus.svg"
     },
     {
       "key": "highway",
@@ -526,7 +787,7 @@
       "object_types": ["node"],
       "description": "Bus stops are marked by an icon depicting the front of a bus.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_bus.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_bus.svg"
     },
     {
       "key": "railway",
@@ -534,7 +795,7 @@
       "object_types": ["node"],
       "description": "Rail halts are marked by an icon depicting the front of a train.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_rail.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_rail.svg"
     },
     {
       "key": "railway",
@@ -542,7 +803,7 @@
       "object_types": ["node", "area"],
       "description": "Rail stations are marked by an icon depicting the front of a train.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_rail.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_rail.svg"
     },
     {
       "key": "aerialway",
@@ -550,7 +811,7 @@
       "object_types": ["node", "area"],
       "description": "Aerialway stations are marked by an icon depicting an aerial tramway car.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_aerialway_circle.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_aerialway_circle.svg"
     },
     {
       "key": "railway",
@@ -558,7 +819,7 @@
       "object_types": ["node"],
       "description": "Tram stops are marked by an icon depicting the front of a train.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_rail.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_rail.svg"
     },
     {
       "key": "station",
@@ -566,7 +827,7 @@
       "object_types": ["node"],
       "description": "Subway stations are marked by an icon depicting the front of a train.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_rail.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_rail.svg"
     },
     {
       "key": "religion",
@@ -574,7 +835,7 @@
       "object_types": ["node", "area"],
       "description": "Buddhist places of worship are marked by an icon representing a building topped by a dharmachakra.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_pow_buddhist.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_pow_buddhist.svg"
     },
     {
       "key": "religion",
@@ -582,7 +843,7 @@
       "object_types": ["node", "area"],
       "description": "Christian places of worship are marked by an icon representing a building topped by a cross.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_pow_christian.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_pow_christian.svg"
     },
     {
       "key": "religion",
@@ -590,7 +851,7 @@
       "object_types": ["node", "area"],
       "description": "Hindu places of worship are marked by an icon representing a building topped by an om symbol.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_pow_hindu.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_pow_hindu.svg"
     },
     {
       "key": "religion",
@@ -598,7 +859,7 @@
       "object_types": ["node", "area"],
       "description": "Jewish places of worship are marked by an icon representing a building topped by a star of David.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_pow_jewish.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_pow_jewish.svg"
     },
     {
       "key": "religion",
@@ -606,7 +867,7 @@
       "object_types": ["node", "area"],
       "description": "Muslim places of worship are marked by an icon representing a building topped by a star and crescent.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_pow_muslim.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_pow_muslim.svg"
     },
     {
       "key": "religion",
@@ -614,7 +875,7 @@
       "object_types": ["node", "area"],
       "description": "Sikh places of worship are marked by an icon representing a building topped by a khanda.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_pow_sikh.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_pow_sikh.svg"
     },
     {
       "key": "religion",
@@ -622,7 +883,7 @@
       "object_types": ["node", "area"],
       "description": "Shinto places of worship are marked by an icon representing a building topped by a torii.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_pow_shinto.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_pow_shinto.svg"
     },
     {
       "key": "religion",
@@ -630,9 +891,48 @@
       "object_types": ["node", "area"],
       "description": "Taoist places of worship are marked by an icon representing a building topped by a yin-yang symbol.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
-      "icon_url": "https://raw.githubusercontent.com/ZeLonewolf/openstreetmap-americana/main/icons/poi_pow_taoist.svg"
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_pow_taoist.svg"
     },
-
+    {
+      "key": "religion",
+      "value": "unitarian_universalist",
+      "object_types": ["node", "area"],
+      "description": "Unitarian Universalist places of worship are marked by an icon representing a building topped by a flaming chalice.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_pow_uu.svg"
+    },
+    {
+      "key": "shop",
+      "value": "books",
+      "object_types": ["node", "area"],
+      "description": "Bookstores are marked by an icon representing a book.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_book_upright.svg"
+    },
+    {
+      "key": "shop",
+      "value": "car",
+      "object_types": ["node", "area"],
+      "description": "Car dealerships are marked by an icon representing a front facing vehicle.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_car_shop.svg"
+    },
+    {
+      "key": "shop",
+      "value": "car_repair",
+      "object_types": ["node", "area"],
+      "description": "Car mechanic shops are marked by an icon representing a front facing vehicle with a wrench above it.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_car_repair.svg"
+    },
+    {
+      "key": "shop",
+      "value": "supermarket",
+      "object_types": ["node", "area"],
+      "description": "Supermarkets are marked by an icon representing a grocery cart.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_supermarket.svg"
+    },
     {
       "key": "highway",
       "value": "motorway",
@@ -681,6 +981,160 @@
       "object_types": ["way"],
       "description": "Bus guideways are styled with a purple solid line.",
       "doc_url": "https://openmaptiles.org/schema/#network"
+    },
+    {
+      "key": "landuse",
+      "value": "cemetery",
+      "object_types": ["node", "area"],
+      "description": "Cemeteries are filled with a light green color and outlined with a subtle border. At lower zoom levels, they appear as labeled areas without icons.",
+      "doc_url": "https://openmaptiles.org/schema/#landuse",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_gravestone.svg"
+    },
+    {
+      "key": "amenity",
+      "value": "grave_yard",
+      "object_types": ["node", "area"],
+      "description": "Graveyards are marked by an icon representing a gravestone.",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_gravestone.svg"
+    },
+    {
+      "key": "boundary",
+      "value": "protected_area",
+      "object_types": ["area"],
+      "description": "Park areas shaded with a green fill and labeled in green text.",
+      "doc_url": "https://openmaptiles.org/schema/#park"
+    },
+    {
+      "key": "boundary",
+      "value": "national_park",
+      "object_types": ["area"],
+      "description": "Park areas shaded with a green fill and labeled in green text.",
+      "doc_url": "https://openmaptiles.org/schema/#park"
+    },
+    {
+      "key": "leisure",
+      "value": "nature_reserve",
+      "object_types": ["area"],
+      "description": "Park areas shaded with a green fill and labeled in green text.",
+      "doc_url": "https://openmaptiles.org/schema/#park"
+    },
+    {
+      "key": "leisure",
+      "value": "park",
+      "object_types": ["node", "area"],
+      "description": "Park areas shaded with a green fill and labeled in green text.",
+      "doc_url": "https://openmaptiles.org/schema/#landcover"
+    },
+    {
+      "key": "leisure",
+      "value": "pitch",
+      "object_types": ["area"],
+      "description": "Sports pitch areas shaded with a saturated green fill.",
+      "doc_url": "https://openmaptiles.org/schema/#landuse"
+    },
+    {
+      "key": "sport",
+      "value": "american_football",
+      "object_types": ["node", "area"],
+      "description": "American football fields are marked by an icon representing a football.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_american_football.svg"
+    },
+    {
+      "key": "sport",
+      "value": "baseball",
+      "object_types": ["node", "area"],
+      "description": "Baseball fields are marked by an icon representing a baseball.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_baseball.svg"
+    },
+    {
+      "key": "sport",
+      "value": "basketball",
+      "object_types": ["node", "area"],
+      "description": "Basketball courts are marked by an icon representing a basketball.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_basketball.svg"
+    },
+    {
+      "key": "sport",
+      "value": "beachvolleyball",
+      "object_types": ["node", "area"],
+      "description": "Beach volleyball courts are marked by an icon representing a volleyball.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_volleyball.svg"
+    },
+    {
+      "key": "sport",
+      "value": "equestrian",
+      "object_types": ["node", "area"],
+      "description": "Horse riding arenas are marked by an icon representing a trotting horse.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_horse.svg"
+    },
+    {
+      "key": "sport",
+      "value": "four_square",
+      "object_types": ["node", "area"],
+      "description": "Four square courts are marked by an icon representing the markings of a four square court.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_four_square.svg"
+    },
+    {
+      "key": "sport",
+      "value": "futsal",
+      "object_types": ["node", "area"],
+      "description": "Futsal fields are marked by an icon representing a soccer ball.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_soccer.svg"
+    },
+    {
+      "key": "sport",
+      "value": "pickleball",
+      "object_types": ["node", "area"],
+      "description": "Pickleball courts are marked by an icon representing a pickleball paddle.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_pickleball.svg"
+    },
+    {
+      "key": "sport",
+      "value": "skateboard",
+      "object_types": ["node", "area"],
+      "description": "Skate parks are marked by an icon representing a skateboard.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_skateboard.svg"
+    },
+    {
+      "key": "sport",
+      "value": "soccer",
+      "object_types": ["node", "area"],
+      "description": "Soccer fields are marked by an icon representing a soccer ball.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_soccer.svg"
+    },
+    {
+      "key": "sport",
+      "value": "softball",
+      "object_types": ["node", "area"],
+      "description": "Softball fields are marked by an icon representing a baseball.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_baseball.svg"
+    },
+    {
+      "key": "sport",
+      "value": "tennis",
+      "object_types": ["node", "area"],
+      "description": "Tennis courts are marked by an icon representing a tennis racket.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_tennis_racket.svg"
+    },
+    {
+      "key": "sport",
+      "value": "volleyball",
+      "object_types": ["node", "area"],
+      "description": "Volleyball courts are marked by an icon representing a volleyball.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_volleyball.svg"
     }
   ]
 }
