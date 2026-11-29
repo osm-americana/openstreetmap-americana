@@ -24,6 +24,7 @@ import {
   bransonRouteShield,
 } from "@americana/maplibre-shield-generator";
 
+//TODO: ensure this returns ShieldSpecification
 export function loadShields() {
   const shields = {};
 
@@ -94,11 +95,19 @@ export function loadShields() {
   shields["default"] = {
     textColor: Color.shields.black,
     textHaloColor: Color.backgroundFill,
+  };
+
+  let escutcheonCrossbarShield = {
+    spriteBlank: [
+      "shield_escutcheon_crossbar_2",
+      "shield_escutcheon_crossbar_3",
+    ],
+    textColor: Color.shields.black,
     padding: {
-      left: 3,
-      right: 3,
-      top: 3,
-      bottom: 3,
+      left: 2,
+      right: 2,
+      top: 5.5,
+      bottom: 4.5,
     },
   };
 
@@ -162,6 +171,11 @@ export function loadShields() {
     Color.shields.black,
     30
   );
+  shields["CA:AB:QEII"] = {
+    noref: {
+      spriteBlank: "shield_ca_ab_qeii",
+    },
+  };
 
   // British Columbia
   shields["CA:BC"] = {
@@ -538,14 +552,48 @@ export function loadShields() {
 
   // Carreteras Federales
   shields["MX:MX"] = {
-    spriteBlank: "shield_mx_mx",
+    spriteBlank: ["shield_mx_mx_2", "shield_mx_mx_3", "shield_mx_mx_4"],
+    textLayout: textConstraint("ellipse"),
     padding: {
-      left: 2,
-      right: 2,
-      top: 3,
-      bottom: 2,
+      left: 1,
+      right: 1,
+      top: 5,
+      bottom: 4,
     },
   };
+  [
+    "AGS",
+    "BC",
+    "BCS",
+    "CAMP",
+    "COAH",
+    "COL",
+    "CHIS",
+    "CHIH",
+    "DGO",
+    "GTO",
+    "GRO",
+    "HGO",
+    "JAL",
+    // FIXME missing State of Mexico
+    "MICH",
+    "MOR",
+    "NAY",
+    "NL",
+    "OAX",
+    "PUE",
+    "QRO",
+    "QROO",
+    "SLP",
+    "SIN",
+    "SON",
+    "TAB",
+    "TAM",
+    "TLAX",
+    "VER",
+    "YUC",
+    "ZAC",
+  ].forEach((state) => (shields[`MX:${state}`] = escutcheonCrossbarShield));
 
   // Ejes Viales (CDMX)
   shields["MX:CDMX:EJE:CENTRAL"] = {
@@ -590,10 +638,13 @@ export function loadShields() {
     },
   };
 
+  // Panama
+  shields["PA:national"] = badgeShieldCrossbar;
+
   // United States
 
   // Interstate Highways
-  shields["US:I"] = {
+  const usInterstateShield = {
     spriteBlank: ["shield_us_interstate_2", "shield_us_interstate_3"],
     textLayout: textConstraint("southHalfEllipse"),
     textColor: Color.shields.white,
@@ -604,16 +655,20 @@ export function loadShields() {
       bottom: 5,
     },
   };
-
-  shields["US:I:Alternate"] = banneredShield(shields["US:I"], ["ALT"]);
-  shields["US:I:Future"] = banneredShield(shields["US:I"], ["FUT"]);
-  shields["US:I:Spur"] = banneredShield(shields["US:I"], ["SPUR"]);
-  shields["US:I:Truck"] = banneredShield(shields["US:I"], ["TRK"]);
-  shields["US:I:Express"] = banneredShield(shields["US:I"], ["EXPR"]);
-  shields["US:I:Express:Toll"] = shields["US:I:Express"];
+  shields["US:I"] = {
+    ...usInterstateShield,
+    bannerMap: {
+      "US:I:Alternate": ["ALT"],
+      "US:I:Express": ["EXPR"],
+      "US:I:Express:Toll": ["EXPR"],
+      "US:I:Future": ["FUT"],
+      "US:I:Spur": ["SPUR"],
+      "US:I:Truck": ["TRK"],
+    },
+  };
 
   shields["US:I:Business:Loop"] = {
-    ...shields["US:I"],
+    ...usInterstateShield,
     spriteBlank: [
       "shield_us_interstate_business_2",
       "shield_us_interstate_business_3",
@@ -625,38 +680,23 @@ export function loadShields() {
   shields["US:I:Downtown:Spur"] = shields["US:I:Business:Spur"];
 
   // US Highways
-  shields["US:US"] = badgeShield;
-
-  shields["US:US:Truck"] = banneredShield(shields["US:US"], ["TRK"]);
-  shields["US:US:Truck:Bypass"] = banneredShield(shields["US:US"], [
-    "TRK",
-    "BYP",
-  ]);
-
-  shields["US:US:Spur"] = banneredShield(shields["US:US"], ["SPUR"]);
-
-  shields["US:US:Connector"] = banneredShield(shields["US:US"], ["CONN"]);
-
-  shields["US:US:Bypass"] = banneredShield(shields["US:US"], ["BYP"]);
-
-  shields["US:US:Future"] = banneredShield(shields["US:US"], ["FUT"]);
-
-  shields["US:US:Business"] = banneredShield(shields["US:US"], ["BUS"]);
-  shields["US:US:Business:Alternate"] = banneredShield(shields["US:US"], [
-    "BUS",
-    "ALT",
-  ]);
-  shields["US:US:Business:Truck"] = banneredShield(shields["US:US"], [
-    "BUS",
-    "TRK",
-  ]);
-
-  shields["US:US:Alternate"] = banneredShield(shields["US:US"], ["ALT"]);
-  shields["US:US:Alternate:Truck:Business"] = banneredShield(shields["US:US"], [
-    "ALT",
-    "TRK",
-    "BUS",
-  ]);
+  shields["US:US"] = {
+    ...badgeShield,
+    bannerMap: {
+      "US:US:Truck": ["TRK"],
+      "US:US:Truck:Bypass": ["TRK", "BYP"],
+      "US:US:Spur": ["SPUR"],
+      "US:US:Connector": ["CONN"],
+      "US:US:Bypass": ["BYP"],
+      "US:US:Future": ["FUT"],
+      "US:US:Business": ["BUS"],
+      "US:US:Business:Alternate": ["BUS", "ALT"],
+      "US:US:Business:Truck": ["BUS", "TRK"],
+      "US:US:Alternate": ["ALT"],
+      "US:US:Alternate:Truck:Business": ["ALT", "TRK", "BUS"],
+      "US:US:Express": ["EXPR"],
+    },
+  };
 
   shields["US:US:Historic"] = banneredShield(
     {
@@ -678,8 +718,8 @@ export function loadShields() {
     padding: {
       left: 1,
       right: 1,
-      top: 3,
-      bottom: 5,
+      top: 5,
+      bottom: 7,
     },
   };
 
@@ -695,8 +735,56 @@ export function loadShields() {
       spriteBlank: "shield_us_nps_ntp",
     },
   };
+  shields["US:NHT"] = {
+    notext: true,
+    overrideByName: {
+      "California National Historic Trail Auto Tour Route": {
+        spriteBlank: "shield_us_nht_cali",
+      },
+      "Juan Bautista de Anza National Historic Trail Auto Tour Route": {
+        spriteBlank: "shield_us_nht_juba",
+      },
+      "Lewis and Clark National Historic Trail Auto Tour Route": {
+        spriteBlank: "shield_us_nht_lecl",
+      },
+      "Mormon Pioneer National Historic Trail Auto Tour Route": {
+        spriteBlank: "shield_us_nht_mopi",
+      },
+      "Nez Perce National Historic Trail Auto Tour Route": {
+        spriteBlank: "shield_us_nht_nez_perce",
+      },
+      "Oregon National Historic Trail Auto Tour Route": {
+        spriteBlank: "shield_us_nht_oreg",
+      },
+      "Overmountain Victory National Historic Trail Commemorative Motor Route":
+        {
+          spriteBlank: "shield_us_nht_ovvi",
+        },
+      "Pony Express National Historic Trail Auto Tour Route": {
+        spriteBlank: "shield_us_nht_poex",
+      },
+      "Santa Fe National Historic Trail Auto Tour Route": {
+        spriteBlank: "shield_us_nht_safe",
+      },
+      "Selma to Montgomery National Historic Trail": {
+        spriteBlank: "shield_us_nht_semo",
+      },
+    },
+  };
 
   // Other multistate routes
+
+  // Avenue of the Saints
+  shields["US:AotS"] = {
+    spriteBlank: "shield_us_aots",
+    notext: true,
+  };
+
+  // Chicago-Kansas City Expressway
+  shields["US:CKC"] = {
+    spriteBlank: "shield_us_ckc",
+    notext: true,
+  };
 
   // Great Lakes Seaway Trail
   shields["US:GLST"] = {
@@ -724,6 +812,31 @@ export function loadShields() {
     notext: true,
   };
 
+  // Palisades Interstate Parkway
+  shields["US:PIPC"] = {
+    spriteBlank: ["shield_us_pipc"],
+    notext: true,
+  };
+
+  // Native Sovereign Nations
+
+  // Navajo Nation
+  shields["US:Navajo"] = {
+    spriteBlank: [
+      "shield_us_navajo_2",
+      "shield_us_navajo_3",
+      "shield_us_navajo_4",
+    ],
+    textColor: Color.shields.black,
+    textLayout: textConstraint("ellipse"),
+    padding: {
+      left: 2,
+      right: 2,
+      top: 7,
+      bottom: 7,
+    },
+  };
+
   // US States
 
   // Alaska
@@ -748,8 +861,11 @@ export function loadShields() {
       top: 3,
       bottom: 6,
     },
+    bannerMap: {
+      "US:AL:Truck": ["TRK"],
+    },
   };
-  shields["US:AL:Truck"] = banneredShield(shields["US:AL"], ["TRK"]);
+
   [
     "Autauga",
     "Baldwin",
@@ -837,9 +953,51 @@ export function loadShields() {
   };
 
   // Arizona
+  shields["US:AZ"] = {
+    spriteBlank: ["shield_us_az_2", "shield_us_az_3"],
+    textColor: Color.shields.black,
+    padding: {
+      left: 4,
+      right: 3,
+      top: 3,
+      bottom: 4,
+    },
+    bannerMap: {
+      "US:AZ:Spur": ["SPUR"],
+      "US:AZ:Loop": ["LOOP"],
+      "US:AZ:Business": ["BUS"],
+      "US:AZ:Truck": ["TRK"],
+    },
+  };
   shields["US:AZ:Scenic"] = {
     spriteBlank: "shield_us_az_scenic",
     notext: true,
+  };
+
+  ["Coconino", "Mohave", "Yavapai"].forEach(
+    (county) =>
+      (shields[`US:AZ:${county}`] = pentagonUpShield(
+        3,
+        15,
+        Color.shields.blue,
+        Color.shields.yellow
+      ))
+  );
+  shields["US:AZ:Apache"] = roundedRectShield(
+    Color.shields.white,
+    Color.shields.black
+  );
+
+  shields["US:AZ:Indian"] = {
+    spriteBlank: "shield_us_az_indian",
+    textColor: Color.shields.black,
+    textLayout: textConstraint("ellipse"),
+    padding: {
+      left: 1,
+      right: 1,
+      top: 3,
+      bottom: 5,
+    },
   };
 
   // Arkansas
@@ -919,33 +1077,6 @@ export function loadShields() {
     },
   };
 
-  shields["US:AZ"] = {
-    spriteBlank: ["shield_us_az_2", "shield_us_az_3"],
-    textColor: Color.shields.black,
-    padding: {
-      left: 4,
-      right: 3,
-      top: 3,
-      bottom: 4,
-    },
-  };
-  shields["US:AZ:Spur"] = banneredShield(shields["US:AZ"], ["SPUR"]);
-  shields["US:AZ:Loop"] = banneredShield(shields["US:AZ"], ["LOOP"]);
-  shields["US:AZ:Business"] = banneredShield(shields["US:AZ"], ["BUS"]);
-  ["Coconino", "Mohave", "Yavapai"].forEach(
-    (county) =>
-      (shields[`US:AZ:${county}`] = pentagonUpShield(
-        3,
-        15,
-        Color.shields.blue,
-        Color.shields.yellow
-      ))
-  );
-  shields["US:AZ:Apache"] = roundedRectShield(
-    Color.shields.white,
-    Color.shields.black
-  );
-
   // California
   shields["US:CA"] = {
     spriteBlank: ["shield_us_ca_2", "shield_us_ca_3"],
@@ -956,13 +1087,11 @@ export function loadShields() {
       top: 6,
       bottom: 4,
     },
+    bannerMap: {
+      "US:CA:Business": ["BUS"],
+    },
   };
-  shields["US:CA:Business"] = banneredShield(
-    shields["US:CA"],
-    ["BUS"],
-    Color.shields.green
-  );
-  ["CR", "Sierra"].forEach(
+  ["CR", "Nevada", "Sierra"].forEach(
     (county) =>
       (shields[`US:CA:${county}`] = pentagonUpShield(
         3,
@@ -993,26 +1122,42 @@ export function loadShields() {
       top: 9.5,
       bottom: 2,
     },
+    bannerMap: {
+      "US:CO:Express": ["EXPR"],
+    },
   };
   shields["US:CO:E470"] = {
     spriteBlank: "shield_us_co_e470",
-    textColor: Color.shields.black,
+    notext: true,
+  };
+  shields["US:CO:NW"] = {
+    spriteBlank: "shield_us_co_nw",
+    textColor: Color.shields.blue,
     padding: {
-      left: 2,
-      right: 2,
-      top: 10,
+      left: 3,
+      right: 3,
+      top: 12,
       bottom: 2,
     },
   };
   [
+    "Arapahoe",
     "Archuleta",
     "Chaffee",
+    "Clear_Creek",
     "Conejos",
+    "Eagle",
+    "El_Paso",
+    "Garfield",
     "Grand",
     "Gunnison",
+    "Hinsdale",
+    "Huerfano",
     "Jackson",
+    "Jefferson",
     "Lake",
     "La_Plata",
+    "Las_Animas",
     "Larimer",
     "Moffat",
     "Park",
@@ -1021,6 +1166,7 @@ export function loadShields() {
     "Saguache",
     "San_Juan",
     "Teller",
+    "Weld",
   ].forEach(
     (county) =>
       (shields[`US:CO:${county}`] = pentagonUpShield(
@@ -1030,7 +1176,7 @@ export function loadShields() {
         Color.shields.yellow
       ))
   );
-  ["Fremont", "Ouray", "Routt"].forEach(
+  ["Boulder", "Fremont", "Larimer:Estes_Park", "Ouray", "Routt"].forEach(
     (county) =>
       (shields[`US:CO:${county}`] = roundedRectShield(
         Color.shields.green,
@@ -1046,6 +1192,10 @@ export function loadShields() {
   shields["US:CO:Weld:WCP"] = {
     ...pentagonUpShield(3, 15, Color.shields.blue, Color.shields.green),
     textHaloColor: Color.shields.white,
+  };
+  shields["US:CO:Scenic"] = {
+    spriteBlank: "shield_us_co_scenic",
+    notext: true,
   };
 
   // Connecticut
@@ -1076,10 +1226,14 @@ export function loadShields() {
   };
 
   // Delaware
-  shields["US:DE"] = ovalShield(Color.shields.white, Color.shields.black);
-  shields["US:DE:Alternate"] = banneredShield(shields["US:DE"], ["ALT"]);
-  shields["US:DE:Business"] = banneredShield(shields["US:DE"], ["BUS"]);
-  shields["US:DE:Truck"] = banneredShield(shields["US:DE"], ["TRK"]);
+  shields["US:DE"] = {
+    ...ovalShield(Color.shields.white, Color.shields.black),
+    bannerMap: {
+      "US:DE:Alternate": ["ALT"],
+      "US:DE:Business": ["BUS"],
+      "US:DE:Truck": ["TRK"],
+    },
+  };
 
   // Florida
   shields["US:FL"] = {
@@ -1090,6 +1244,9 @@ export function loadShields() {
       right: 4.5,
       top: 6,
       bottom: 4,
+    },
+    bannerMap: {
+      "US:FL:Business": ["BUS"],
     },
   };
   shields["US:FL:Toll"] = {
@@ -1107,13 +1264,13 @@ export function loadShields() {
       spriteBlank: "shield_us_fl_turnpike",
     },
   };
-  shields["US:FL:CR"] = pentagonUpShield(
-    3,
-    15,
-    Color.shields.blue,
-    Color.shields.yellow
-  );
-  shields["US:FL:CR:Truck"] = banneredShield(shields["US:FL:CR"], ["TRK"]);
+  shields["US:FL:CR"] = {
+    ...pentagonUpShield(3, 15, Color.shields.blue, Color.shields.yellow),
+    bannerMap: {
+      "US:FL:CR:Alternate": ["ALT"],
+      "US:FL:CR:Truck": ["TRK"],
+    },
+  };
 
   // Georgia
   shields["US:GA"] = {
@@ -1124,6 +1281,15 @@ export function loadShields() {
       right: 4,
       top: 5,
       bottom: 4,
+    },
+    bannerMap: {
+      "US:GA:Truck:Bypass": ["TRK", "BYP"],
+      "US:GA:Spur": ["SPUR"],
+      "US:GA:Loop": ["LOOP"],
+      "US:GA:Connector": ["CONN"],
+      "US:GA:Bypass": ["BYP"],
+      "US:GA:Business": ["BUS"],
+      "US:GA:Alternate": ["ALT"],
     },
     overrideByRef: {
       515: {
@@ -1136,16 +1302,6 @@ export function loadShields() {
       },
     },
   };
-  shields["US:GA:Truck:Bypass"] = banneredShield(shields["US:GA"], [
-    "TRK",
-    "BYP",
-  ]);
-  shields["US:GA:Spur"] = banneredShield(shields["US:GA"], ["SPUR"]);
-  shields["US:GA:Loop"] = banneredShield(shields["US:GA"], ["LOOP"]);
-  shields["US:GA:Connector"] = banneredShield(shields["US:GA"], ["CONN"]);
-  shields["US:GA:Bypass"] = banneredShield(shields["US:GA"], ["BYP"]);
-  shields["US:GA:Business"] = banneredShield(shields["US:GA"], ["BUS"]);
-  shields["US:GA:Alternate"] = banneredShield(shields["US:GA"], ["ALT"]);
 
   // Guam
   shields["US:GU"] = {
@@ -1175,15 +1331,30 @@ export function loadShields() {
   // Idaho
   shields["US:ID"] = {
     spriteBlank: ["shield_us_id_2", "shield_us_id_3"],
-    textColor: Color.shields.black,
+    textColor: Color.shields.white,
     padding: {
       left: 5.5,
       right: 1.5,
       top: 1.5,
       bottom: 9,
     },
+    bannerMap: {
+      "US:ID:Business": ["BUS"],
+      "US:ID:Spur": ["SPUR"],
+    },
   };
-  shields["US:ID:Business"] = banneredShield(shields["US:ID"], ["BUS"]);
+  shields["US:ID:Bonneville"] = pentagonUpShield(
+    3,
+    15,
+    Color.shields.blue,
+    Color.shields.white
+  );
+  shields["US:ID:Clark"] = pentagonUpShield(
+    3,
+    15,
+    Color.shields.blue,
+    Color.shields.yellow
+  );
 
   // Illinois
   shields["US:IL"] = roundedRectShield(
@@ -1199,6 +1370,7 @@ export function loadShields() {
     "Clay",
     "Clinton",
     "Coles",
+    "Cook",
     "Cumberland",
     "DeKalb",
     "De_Witt",
@@ -1230,6 +1402,7 @@ export function loadShields() {
     "Schuyler",
     "Shelby",
     "Saint_Clair",
+    "Will",
     "Winnebago",
     "Woodford",
   ].forEach(
@@ -1273,8 +1446,12 @@ export function loadShields() {
       top: 2,
       bottom: 2,
     },
+    bannerMap: {
+      "US:KS:Alternate": ["ALT"],
+      "US:KS:Spur": ["SPUR"],
+      "US:KS:Truck": ["TRK"],
+    },
   };
-  shields["US:KS:Truck"] = banneredShield(shields["US:KS"], ["TRK"]);
   shields["US:KS:Turnpike"] = {
     noref: {
       spriteBlank: "shield_us_ks_turnpike",
@@ -1304,8 +1481,13 @@ export function loadShields() {
   );
 
   // Kentucky
-  shields["US:KY"] = pillShield(Color.shields.white, Color.shields.black);
-  shields["US:KY:Business"] = banneredShield(shields["US:KY"], ["BUS"]);
+  shields["US:KY"] = {
+    ...pillShield(Color.shields.white, Color.shields.black),
+    bannerMap: {
+      "US:KY:Business": ["BUS"],
+    },
+  };
+
   shields["US:KY:AA"] = shields["US:KY:Parkway"] = {
     spriteBlank: "shield_us_ky_parkway",
     textColor: Color.shields.blue,
@@ -1321,7 +1503,6 @@ export function loadShields() {
       "Cumberland Parkway": "LN",
       "Hal Rogers Parkway": "HR",
       "Mountain Parkway": "MP",
-      "Purchase Parkway": "JC",
       "Western Kentucky Parkway": "WK",
     },
   };
@@ -1336,10 +1517,13 @@ export function loadShields() {
       top: 7,
       bottom: 3,
     },
+    bannerMap: {
+      "US:LA:Business": ["BUS"],
+      "US:LA:Spur": ["SPUR"],
+      "US:LA:Truck": ["TRK"],
+    },
   };
-  shields["US:LA:Business"] = banneredShield(shields["US:LA"], ["BUS"]);
-  shields["US:LA:Spur"] = banneredShield(shields["US:LA"], ["SPUR"]);
-  shields["US:LA:Truck"] = banneredShield(shields["US:LA"], ["TRK"]);
+
   [
     "Bienville",
     "Caddo",
@@ -1385,7 +1569,7 @@ export function loadShields() {
   };
 
   // Maryland
-  shields["US:MD"] = {
+  const marylandShield = {
     spriteBlank: ["shield_us_md_2", "shield_us_md_3"],
     textColor: Color.shields.black,
     padding: {
@@ -1395,11 +1579,17 @@ export function loadShields() {
       bottom: 2,
     },
   };
-  shields["US:MD:Alternate"] = banneredShield(shields["US:MD"], ["ALT"]);
-  shields["US:MD:Bypass"] = banneredShield(shields["US:MD"], ["BYP"]);
+
+  shields["US:MD"] = {
+    ...marylandShield,
+    bannerMap: {
+      "US:MD:Alternate": ["ALT"],
+      "US:MD:Bypass": ["BYP"],
+    },
+  };
   shields["US:MD:Business"] = banneredShield(
     {
-      ...shields["US:MD"],
+      ...marylandShield,
       textColor: Color.shields.green,
       colorLighten: Color.shields.green,
     },
@@ -1408,29 +1598,35 @@ export function loadShields() {
   );
 
   // Maine
-  shields["US:ME"] = roundedRectShield(
-    Color.shields.white,
-    Color.shields.black
-  );
-  shields["US:ME:Business"] = banneredShield(shields["US:ME"], ["BUS"]);
+  shields["US:ME"] = {
+    ...roundedRectShield(Color.shields.white, Color.shields.black),
+    bannerMap: {
+      "US:ME:Business": ["BUS"],
+    },
+  };
   shields["US:ME:Turnpike"] = {
     spriteBlank: "shield_us_me_turnpike",
     notext: true,
   };
 
   // Michigan
-  shields["US:MI"] = diamondShield(Color.shields.white, Color.shields.black);
-  shields["US:MI"].overrideByRef = {
-    185: diamondShield(
-      Color.shields.brown,
-      Color.shields.white,
-      Color.shields.white,
-      0,
-      24
-    ),
+  shields["US:MI"] = {
+    ...diamondShield(Color.shields.white, Color.shields.black),
+    bannerMap: {
+      "US:MI:Business": ["BUS"],
+      "US:MI:Connector": ["CONN"],
+    },
+    overrideByRef: {
+      185: diamondShield(
+        Color.shields.brown,
+        Color.shields.white,
+        Color.shields.white,
+        0,
+        24
+      ),
+    },
   };
-  shields["US:MI:Business"] = banneredShield(shields["US:MI"], ["BUS"]);
-  shields["US:MI:Connector"] = banneredShield(shields["US:MI"], ["CONN"]);
+
   ["CR", "Benzie", "Gogebic", "Kalkaska", "Montcalm", "Roscommon"].forEach(
     (county) =>
       (shields[`US:MI:${county}`] = pentagonUpShield(
@@ -1465,6 +1661,19 @@ export function loadShields() {
       top: 7,
       bottom: 3,
     },
+    bannerMap: {
+      "US:MN:Truck": ["TRK"],
+    },
+  };
+  shields["US:MN:Business"] = {
+    spriteBlank: ["shield_us_mn_business_2", "shield_us_mn_business_3"],
+    textColor: Color.shields.white,
+    padding: {
+      left: 4,
+      right: 4,
+      top: 7,
+      bottom: 3,
+    },
   };
   shields["US:MN:Intercounty"] = roundedRectShield(
     Color.shields.blue,
@@ -1489,7 +1698,6 @@ export function loadShields() {
     "Nobles",
     "Norman",
     "Olmsted",
-    "Otter_Tail",
     "Pennington",
     "Pine",
     "Pipestone",
@@ -1502,7 +1710,6 @@ export function loadShields() {
     "Sibley",
     "Stearns",
     "Stevens",
-    "Todd",
     "Traverse",
     "Wabasha",
     "Wadena",
@@ -1578,11 +1785,13 @@ export function loadShields() {
     "Martin",
     "Mille_Lacs",
     "Nicollet",
+    "Otter_Tail",
     "Rice",
     "Rock",
     "Sherburne",
     "Steele",
     "Swift",
+    "Todd",
     "Waseca",
     "Watonwan",
     "Winona",
@@ -1613,18 +1822,18 @@ export function loadShields() {
       top: 2,
       bottom: 5,
     },
+    bannerMap: {
+      "US:MO:Alternate": ["ALT"],
+      "US:MO:Business": ["BUS"],
+      "US:MO:Spur": ["SPUR"],
+    },
   };
-  shields["US:MO:Alternate"] = banneredShield(shields["US:MO"], ["ALT"]);
-  shields["US:MO:Business"] = banneredShield(shields["US:MO"], ["BUS"]);
-  shields["US:MO:Spur"] = banneredShield(shields["US:MO"], ["SPUR"]);
-  shields["US:MO:Supplemental"] = roundedRectShield(
-    Color.shields.white,
-    Color.shields.black
-  );
-  shields["US:MO:Supplemental:Spur"] = banneredShield(
-    shields["US:MO:Supplemental"],
-    ["SPUR"]
-  );
+  shields["US:MO:Supplemental"] = {
+    ...roundedRectShield(Color.shields.white, Color.shields.black),
+    bannerMap: {
+      "US:MO:Supplemental:Spur": ["SPUR"],
+    },
+  };
   [
     "Bollinger",
     "Butler",
@@ -1727,16 +1936,20 @@ export function loadShields() {
   );
 
   // North Carolina
-  shields["US:NC"] = diamondShield(
-    Color.shields.white,
-    Color.shields.black,
-    Color.shields.black,
-    2,
-    24
-  );
-  shields["US:NC:Bypass"] = banneredShield(shields["US:NC"], ["BYP"]);
-  shields["US:NC:Business"] = banneredShield(shields["US:NC"], ["BUS"]);
-  shields["US:NC:Truck"] = banneredShield(shields["US:NC"], ["TRK"]);
+  shields["US:NC"] = {
+    ...diamondShield(
+      Color.shields.white,
+      Color.shields.black,
+      Color.shields.black,
+      2,
+      24
+    ),
+    bannerMap: {
+      "US:NC:Bypass": ["BYP"],
+      "US:NC:Business": ["BUS"],
+      "US:NC:Truck": ["TRK"],
+    },
+  };
   shields["US:NC:Mecklenburg:Charlotte"] = pentagonUpShield(
     3,
     15,
@@ -1754,11 +1967,13 @@ export function loadShields() {
       top: 4,
       bottom: 4,
     },
+    bannerMap: {
+      "US:ND:Alternate": ["ALT"],
+      "US:ND:Business": ["BUS"],
+      "US:ND:Bypass": ["BYP"],
+      "US:ND:Truck": ["TRK"],
+    },
   };
-  shields["US:ND:Alternate"] = banneredShield(shields["US:ND"], ["ALT"]);
-  shields["US:ND:Business"] = banneredShield(shields["US:ND"], ["BUS"]);
-  shields["US:ND:Bypass"] = banneredShield(shields["US:ND"], ["BYP"]);
-  shields["US:ND:Truck"] = banneredShield(shields["US:ND"], ["TRK"]);
   [
     "Barnes",
     "Benson",
@@ -1816,16 +2031,16 @@ export function loadShields() {
   );
 
   // Nebraska
-  shields["US:NE"] = trapezoidDownShield(
-    10,
-    Color.shields.white,
-    Color.shields.black
-  );
-  shields["US:NE:Business"] = banneredShield(shields["US:NE"], ["BUS"]);
-  shields["US:NE:Link"] = banneredShield(shields["US:NE"], ["LINK"]);
-  shields["US:NE:Rec"] = banneredShield(shields["US:NE"], ["REC"]);
-  shields["US:NE:Spur"] = banneredShield(shields["US:NE"], ["SPUR"]);
-  shields["US:NE:Truck"] = banneredShield(shields["US:NE"], ["TRK"]);
+  shields["US:NE"] = {
+    ...trapezoidDownShield(10, Color.shields.white, Color.shields.black),
+    bannerMap: {
+      "US:NE:Business": ["BUS"],
+      "US:NE:Link": ["LINK"],
+      "US:NE:Rec": ["REC"],
+      "US:NE:Spur": ["SPUR"],
+      "US:NE:Truck": ["TRK"],
+    },
+  };
   shields["US:NE:Scenic"] = {
     spriteBlank: "shield_us_ne_byway_noref",
     notext: true,
@@ -1841,8 +2056,10 @@ export function loadShields() {
       top: 4,
       bottom: 5,
     },
+    bannerMap: {
+      "US:NH:Bypass": ["BYP"],
+    },
   };
-  shields["US:NH:Bypass"] = banneredShield(shields["US:NH"], ["BYP"]);
   shields["US:NH:Turnpike"] = {
     notext: true,
     overrideByName: {
@@ -1862,12 +2079,11 @@ export function loadShields() {
   shields["US:NJ:ACE"] = {
     spriteBlank: "shield_us_nj_ace_noref",
     notext: true,
+    bannerTextColor: Color.shields.blue,
+    bannerMap: {
+      "US:NJ:ACE:Connector": ["CONN"],
+    },
   };
-  shields["US:NJ:ACE:Connector"] = banneredShield(
-    shields["US:NJ:ACE"],
-    ["CONN"],
-    Color.shields.blue
-  );
   shields["US:NJ:GSP"] = {
     spriteBlank: "shield_us_nj_gsp_noref",
     notext: true,
@@ -1999,18 +2215,32 @@ export function loadShields() {
       bottom: 6,
     },
   };
-  ["Clark", "Washoe"].forEach(
-    (county) =>
-      (shields[`US:NV:${county}`] = pentagonUpShield(
-        3,
-        15,
-        Color.shields.blue,
-        Color.shields.yellow
-      ))
-  );
+
+  // County shields (only Washoe in this case)
+  ["Washoe"].forEach((county) => {
+    shields[`US:NV:${county}`] = pentagonUpShield(
+      3,
+      15,
+      Color.shields.blue,
+      Color.shields.yellow
+    );
+  });
+
+  // Clark County Route 215 gets its own special highway shield and is not the same as a normal county route
+  shields["US:NV:Clark"] = {
+    spriteBlank: "shield_us_nv_clark",
+    textColor: Color.shields.blue, // #003882
+    textLayout: textConstraint("ellipse"),
+    padding: {
+      left: 6,
+      right: 6,
+      top: 6,
+      bottom: 8,
+    },
+  };
 
   // New York
-  shields["US:NY"] = {
+  const usNewYorkShield = {
     spriteBlank: ["shield_us_ny_2", "shield_us_ny_3"],
     textColor: Color.shields.black,
     padding: {
@@ -2020,7 +2250,12 @@ export function loadShields() {
       bottom: 5,
     },
   };
-  shields["US:NY:Truck"] = banneredShield(shields["US:NY"], ["TRK"]);
+  shields["US:NY"] = {
+    ...usNewYorkShield,
+    bannerMap: {
+      "US:NY:Truck": ["TRK"],
+    },
+  };
   shields["US:NY:Inner_Loop"] = {
     ...trapezoidDownShield(
       10,
@@ -2035,8 +2270,20 @@ export function loadShields() {
       top: 3,
       bottom: 3,
     },
+    ref: "LOOP",
   };
-  shields["US:NY:Inner_Loop"].ref = "LOOP";
+  // Triborough Bridge and Tunnel Authority (MTA Bridges and Tunnels)
+  shields["US:NY:TBTA"] = {
+    notext: true,
+    overrideByName: {
+      "Brooklyn–Battery Tunnel": {
+        spriteBlank: "shield_us_ny_tbta_hughlcarey",
+      },
+      "Queens–Midtown Tunnel": {
+        spriteBlank: "shield_us_ny_tbta_queensmidtown",
+      },
+    },
+  };
   shields["US:NY:Thruway"] = {
     noref: {
       spriteBlank: "shield_us_ny_thruway",
@@ -2048,11 +2295,12 @@ export function loadShields() {
     },
   };
   shields["US:NY:Parkway"] = {
-    ...shields["US:NY"],
+    ...usNewYorkShield,
     textColor: Color.shields.white,
     colorLighten: Color.shields.white,
     colorDarken: Color.shields.green,
     refsByName: {
+      "Bear Mountain Parkway": "BMP",
       "Bear Mountain State Parkway": "BMP",
       "Bronx River Parkway": "BRP",
       "Cross County Parkway": "CCP",
@@ -2088,6 +2336,56 @@ export function loadShields() {
       right: 2,
       top: 2,
       bottom: 8,
+    },
+  };
+  shields["US:NY:Scenic"] = {
+    notext: true,
+    bannerMap: {
+      "US:NY:Scenic:Alternate": ["ALT"],
+    },
+    overrideByName: {
+      "Adirondack Trail": {
+        spriteBlank: "shield_us_ny_scenic_adirondack",
+      },
+      "Black River Trail": {
+        spriteBlank: "shield_us_ny_scenic_blackriver",
+      },
+      "Catskill Mountains Scenic Byway": {
+        spriteBlank: "shield_us_ny_scenic_catskillmountains",
+      },
+      "Central Adirondack Trail": {
+        spriteBlank: "shield_us_ny_scenic_centraladirondack",
+      },
+      "Dude Ranch Trail": {
+        spriteBlank: "shield_us_ny_scenic_duderanch",
+      },
+      "Durham Valley Scenic Byway": {
+        spriteBlank: "shield_us_ny_scenic_durham",
+      },
+      "High Peaks Scenic Byway": {
+        spriteBlank: "shield_us_ny_scenic_highpeaks",
+      },
+      "Maple Traditions Scenic Byway": {
+        spriteBlank: "shield_us_ny_scenic_mapletraditions",
+      },
+      "Olympic Trail": {
+        spriteBlank: "shield_us_ny_scenic_olympic",
+      },
+      "Roosevelt-Marcy Trail": {
+        spriteBlank: "shield_us_ny_scenic_rooseveltmarcy",
+      },
+      "Shawangunk Mountains Scenic Byway": {
+        spriteBlank: "shield_us_ny_scenic_shawangunk",
+      },
+      "Southern Adirondack Trail": {
+        spriteBlank: "shield_us_ny_scenic_southernadirondack",
+      },
+      "Upper Delaware Scenic Byway": {
+        spriteBlank: "shield_us_ny_scenic_upperdelaware",
+      },
+      "Western New York Southtowns Scenic Byway": {
+        spriteBlank: "shield_us_ny_scenic_wnysouthtowns",
+      },
     },
   };
   [
@@ -2155,9 +2453,17 @@ export function loadShields() {
       top: 4,
       bottom: 6,
     },
+    bannerMap: {
+      "US:OH:Bypass": ["BYP"],
+      "US:OH:Business": ["BUS"],
+    },
   };
-  shields["US:OH:Bypass"] = banneredShield(shields["US:OH"], ["BYP"]);
-  shields["US:OH:Business"] = banneredShield(shields["US:OH"], ["BUS"]);
+  shields["US:OH:ODNR"] = {
+    ...shields["US:OH"],
+    banners: ["NR"],
+    textColor: Color.shields.brown,
+    colorLighten: Color.shields.brown,
+  };
   shields["US:OH:Turnpike"] = {
     spriteBlank: "shield_us_oh_turnpike",
     notext: true,
@@ -2367,12 +2673,14 @@ export function loadShields() {
       top: 7,
       bottom: 3,
     },
+    bannerMap: {
+      "US:OK:Toll": [],
+      "US:OK:Business": ["BUS"],
+      "US:OK:Loop": ["LOOP"],
+      "US:OK:Spur": ["SPUR"],
+      "US:OK:Truck": ["TRK"],
+    },
   };
-  shields["US:OK:Toll"] = shields["US:OK"];
-  shields["US:OK:Business"] = banneredShield(shields["US:OK"], ["BUS"]);
-  shields["US:OK:Loop"] = banneredShield(shields["US:OK"], ["LOOP"]);
-  shields["US:OK:Spur"] = banneredShield(shields["US:OK"], ["SPUR"]);
-  shields["US:OK:Truck"] = banneredShield(shields["US:OK"], ["TRK"]);
   shields["US:OK:Turnpike"] = {
     spriteBlank: "shield_us_ok_turnpike",
     notext: true,
@@ -2389,8 +2697,10 @@ export function loadShields() {
       top: 1,
       bottom: 4,
     },
+    bannerMap: {
+      "US:OR:Business": ["BUS"],
+    },
   };
-  shields["US:OR:Business"] = banneredShield(shields["US:OR"], ["BUS"]);
   ["Douglas", "Grant", "Lake", "Lane", "Morrow"].forEach(
     (county) =>
       (shields[`US:OR:${county}`] = pentagonUpShield(
@@ -2411,10 +2721,12 @@ export function loadShields() {
       top: 5,
       bottom: 5,
     },
+    bannerMap: {
+      "US:PA:Truck": ["TRK"],
+      "US:PA:Business": ["BUS"],
+      "US:PA:Alternate": ["ALT"],
+    },
   };
-  shields["US:PA:Truck"] = banneredShield(shields["US:PA"], ["TRK"]);
-  shields["US:PA:Business"] = banneredShield(shields["US:PA"], ["BUS"]);
-  shields["US:PA:Alternate"] = banneredShield(shields["US:PA"], ["ALT"]);
   shields["US:PA:Turnpike"] = {
     spriteBlank: ["shield_us_pa_2", "shield_us_pa_3"],
     textColor: Color.shields.white,
@@ -2440,6 +2752,21 @@ export function loadShields() {
       "Green Belt": paBeltShield(Color.shields.green, Color.shields.white),
       "Blue Belt": paBeltShield(Color.shields.blue, Color.shields.white),
       "Purple Belt": paBeltShield(Color.shields.purple, Color.shields.white),
+    },
+  };
+
+  // Port Authority of New York and New Jersey
+  shields["US:PANYNJ"] = {
+    notext: true,
+    overrideByName: {
+      "Holland Tunnel": {
+        spriteBlank: "shield_us_panynj_tunnel",
+        colorLighten: Color.shields.red,
+      },
+      "Lincoln Tunnel": {
+        spriteBlank: "shield_us_panynj_tunnel",
+        colorLighten: Color.shields.green,
+      },
     },
   };
 
@@ -2475,33 +2802,20 @@ export function loadShields() {
   shields["US:SC"] = {
     spriteBlank: "shield_us_sc",
     textColor: Color.shields.blue,
+    bannerTextColor: Color.shields.blue,
     padding: {
       left: 2,
       right: 2,
       top: 6,
       bottom: 3,
     },
+    bannerMap: {
+      "US:SC:Truck": ["TRK"],
+      "US:SC:Business": ["BUS"],
+      "US:SC:Alternate": ["ALT"],
+      "US:SC:Connector": ["CONN"],
+    },
   };
-  shields["US:SC:Truck"] = banneredShield(
-    shields["US:SC"],
-    ["TRK"],
-    Color.shields.blue
-  );
-  shields["US:SC:Business"] = banneredShield(
-    shields["US:SC"],
-    ["BUS"],
-    Color.shields.blue
-  );
-  shields["US:SC:Alternate"] = banneredShield(
-    shields["US:SC"],
-    ["ALT"],
-    Color.shields.blue
-  );
-  shields["US:SC:Connector"] = banneredShield(
-    shields["US:SC"],
-    ["CONN"],
-    Color.shields.blue
-  );
 
   // South Dakota
   shields["US:SD"] = {
@@ -2513,9 +2827,11 @@ export function loadShields() {
       top: 3,
       bottom: 5,
     },
+    bannerMap: {
+      "US:SD:Business": ["BUS"],
+      "US:SD:Truck": ["TRK"],
+    },
   };
-  shields["US:SD:Business"] = banneredShield(shields["US:SD"], ["BUS"]);
-  shields["US:SD:Truck"] = banneredShield(shields["US:SD"], ["TRK"]);
   shields["US:SD:Secondary"] = roundedRectShield(
     Color.shields.white,
     Color.shields.black
@@ -2536,6 +2852,7 @@ export function loadShields() {
     "Faulk",
     "Grant",
     "Hamlin",
+    "Hand",
     "Harding",
     "Hyde",
     "Kingsbury",
@@ -2585,6 +2902,10 @@ export function loadShields() {
     Color.shields.brown,
     Color.shields.yellow
   );
+  shields["US:US:Historic:SD"] = roundedRectShield(
+    Color.shields.brown,
+    Color.shields.white
+  );
 
   // Tennessee
   shields["US:TN:primary"] = {
@@ -2596,32 +2917,20 @@ export function loadShields() {
       top: 2,
       bottom: 7,
     },
+    bannerMap: {
+      "US:TN:primary:Business": ["BUS"],
+      "US:TN:primary:Bypass": ["BYP"],
+      "US:TN:primary:Truck": ["TRK"],
+    },
   };
-  shields["US:TN:primary:Business"] = banneredShield(shields["US:TN:primary"], [
-    "BUS",
-  ]);
-  shields["US:TN:primary:Bypass"] = banneredShield(shields["US:TN:primary"], [
-    "BYP",
-  ]);
-  shields["US:TN:primary:Truck"] = banneredShield(shields["US:TN:primary"], [
-    "TRK",
-  ]);
-  shields["US:TN:secondary"] = triangleDownShield(
-    Color.shields.white,
-    Color.shields.black
-  );
-  shields["US:TN:secondary:Alternate"] = banneredShield(
-    shields["US:TN:secondary"],
-    ["ALT"]
-  );
-  shields["US:TN:secondary:Scenic"] = banneredShield(
-    shields["US:TN:secondary"],
-    ["SCEN"]
-  );
-  shields["US:TN:secondary:Truck"] = banneredShield(
-    shields["US:TN:secondary"],
-    ["TRK"]
-  );
+  shields["US:TN:secondary"] = {
+    ...triangleDownShield(Color.shields.white, Color.shields.black),
+    bannerMap: {
+      "US:TN:secondary:Alternate": ["ALT"],
+      "US:TN:secondary:Scenic": ["SCEN"],
+      "US:TN:secondary:Truck": ["TRK"],
+    },
+  };
   shields["US:TN:McMinn"] = pentagonUpShield(
     3,
     15,
@@ -2630,18 +2939,7 @@ export function loadShields() {
   );
 
   // Texas
-  shields["US:TX"] = roundedRectShield(
-    Color.shields.white,
-    Color.shields.black
-  );
-  shields["US:TX:Beltway"] = banneredShield(shields["US:TX"], ["BELT"]);
-  shields["US:TX:Business"] = banneredShield(shields["US:TX"], ["BUS"]);
-  shields["US:TX:Loop"] = banneredShield(shields["US:TX"], ["LOOP"]);
-  shields["US:TX:NASA"] = banneredShield(shields["US:TX"], ["NASA"]);
-  shields["US:TX:Park"] = banneredShield(shields["US:TX"], ["PARK"]);
-  shields["US:TX:PA"] = banneredShield(shields["US:TX"], ["P.A."]);
-  shields["US:TX:Spur"] = banneredShield(shields["US:TX"], ["SPUR"]);
-  shields["US:TX:FM"] = shields["US:TX:RM"] = {
+  const usTexasShapedShield = {
     spriteBlank: "shield_us_tx_outline",
     textColor: Color.shields.black,
     textLayout: textConstraint("ellipse"),
@@ -2652,48 +2950,57 @@ export function loadShields() {
       bottom: 10,
     },
   };
-  shields["US:TX:FM:Business"] = banneredShield(shields["US:TX:FM"], ["BUS"]);
+
+  shields["US:TX"] = {
+    ...roundedRectShield(Color.shields.white, Color.shields.black),
+    bannerMap: {
+      "US:TX:Beltway": ["BELT"],
+      "US:TX:Business": ["BUS"],
+      "US:TX:Loop": ["LOOP"],
+      "US:TX:NASA": ["NASA"],
+      "US:TX:Park": ["PARK"],
+      "US:TX:PA": ["P.A."],
+      "US:TX:Spur": ["SPUR"],
+    },
+  };
+  shields["US:TX:FM"] = shields["US:TX:RM"] = {
+    ...usTexasShapedShield,
+    bannerMap: {
+      "US:TX:FM:Business": ["BUS"],
+    },
+  };
   shields["US:TX:Recreational"] = banneredShield(
     {
-      ...shields["US:TX:FM"],
+      ...usTexasShapedShield,
       textColor: Color.shields.brown,
       colorLighten: Color.shields.brown,
     },
     ["R"],
     Color.shields.brown
   );
-  shields["US:TX:NASA"] = banneredShield(shields["US:TX"], ["NASA"]);
 
   // Texas toll roads
-  shields["US:TX:Toll"] = shields["US:TX:NTTA"] = roundedRectShield(
-    Color.shields.blue,
-    Color.shields.white
-  );
-  shields["US:TX:Express:Toll"] = banneredShield(
-    shields["US:TX:Toll"],
-    ["EXPR"],
-    Color.shields.blue
-  );
-  shields["US:TX:Loop:Toll"] = banneredShield(
-    shields["US:TX:Toll"],
-    ["LOOP"],
-    Color.shields.blue
-  );
-  shields["US:TX:Loop:Express:Toll"] = banneredShield(
-    shields["US:TX:Toll"],
-    ["EXPR", "LOOP"],
-    Color.shields.blue
-  );
-  shields["US:TX:CTRMA"] = roundedRectShield(
-    Color.shields.blue,
-    Color.shields.yellow,
-    Color.shields.white
-  );
-  shields["US:TX:CTRMA:Express"] = banneredShield(
-    shields["US:TX:CTRMA"],
-    ["EXPR"],
-    Color.shields.blue
-  );
+  shields["US:TX:Toll"] = {
+    ...roundedRectShield(Color.shields.blue, Color.shields.white),
+    bannerTextColor: Color.shields.blue,
+    bannerMap: {
+      "US:TX:NTTA": [],
+      "US:TX:Express:Toll": ["EXPR"],
+      "US:TX:Loop:Toll": ["LOOP"],
+      "US:TX:Loop:Express:Toll": ["EXPR", "LOOP"],
+    },
+  };
+
+  shields["US:TX:CTRMA"] = {
+    ...roundedRectShield(
+      Color.shields.blue,
+      Color.shields.yellow,
+      Color.shields.white
+    ),
+    bannerMap: {
+      "US:TX:CTRMA:Express": ["EXPR"],
+    },
+  };
   shields["US:TX:Montgomery:MCTRA"] = homePlateDownShield(
     5,
     Color.shields.blue,
@@ -2802,7 +3109,7 @@ export function loadShields() {
       bottom: 5,
     },
   };
-  ["Wayne", "Washington"].forEach(
+  ["FA", "Daggett", "Duchesne", "Washington"].forEach(
     (county) =>
       (shields[`US:UT:${county}`] = pentagonUpShield(
         3,
@@ -2811,17 +3118,41 @@ export function loadShields() {
         Color.shields.yellow
       ))
   );
+  shields["US:UT:San_Juan"] = {
+    spriteBlank: ["shield_us_ut_san_juan"],
+    textColor: Color.shields.yellow,
+    padding: {
+      left: 6,
+      right: 2,
+      top: 8,
+      bottom: 2,
+    },
+  };
+  shields["US:UT:Uintah"] = {
+    spriteBlank: ["shield_us_ut_uintah"],
+    textColor: Color.shields.white,
+    padding: {
+      left: 4,
+      right: 2,
+      top: 8,
+      bottom: 4,
+    },
+  };
 
   // Virginia
-  shields["US:VA"] = escutcheonDownShield(
-    12,
-    Color.shields.white,
-    Color.shields.black,
-    Color.shields.black,
-    2
-  );
-  shields["US:VA:Business"] = banneredShield(shields["US:VA"], ["BUS"]);
-  shields["US:VA:Alternate"] = banneredShield(shields["US:VA"], ["ALT"]);
+  shields["US:VA"] = {
+    ...escutcheonDownShield(
+      12,
+      Color.shields.white,
+      Color.shields.black,
+      Color.shields.black,
+      2
+    ),
+    bannerMap: {
+      "US:VA:Business": ["BUS"],
+      "US:VA:Alternate": ["ALT"],
+    },
+  };
   shields["US:VA:Secondary"] = pillShield(
     Color.shields.white,
     Color.shields.black
@@ -2840,17 +3171,12 @@ export function loadShields() {
       top: 5,
       bottom: 2,
     },
+    bannerTextColor: Color.shields.green,
+    bannerMap: {
+      "US:VT:Alternate": ["ALT"],
+      "US:VT:Truck": ["TRK"],
+    },
   };
-  shields["US:VT:Alternate"] = banneredShield(
-    shields["US:VT"],
-    ["ALT"],
-    Color.shields.green
-  );
-  shields["US:VT:Truck"] = banneredShield(
-    shields["US:VT"],
-    ["TRK"],
-    Color.shields.green
-  );
 
   // Vermont routes town maintained sections - black and white ovals
   shields["US:VT:Town"] = ovalShield(Color.shields.white, Color.shields.black);
@@ -2866,10 +3192,12 @@ export function loadShields() {
       top: 2,
       bottom: 6,
     },
+    bannerMap: {
+      "US:WA:Spur": ["SPUR"],
+      "US:WA:Business": ["BUS"],
+      "US:WA:Alternate": ["ALT"],
+    },
   };
-  shields["US:WA:Spur"] = banneredShield(shields["US:WA"], ["SPUR"]);
-  shields["US:WA:Business"] = banneredShield(shields["US:WA"], ["BUS"]);
-  shields["US:WA:Alternate"] = banneredShield(shields["US:WA"], ["ALT"]);
 
   shields["US:WA:Asotin"] = roundedRectShield(
     Color.shields.green,
@@ -2886,9 +3214,11 @@ export function loadShields() {
       top: 3,
       bottom: 6,
     },
+    bannerMap: {
+      "US:WI:Business": ["BUS"],
+      "US:WI:Spur": ["SPUR"],
+    },
   };
-  shields["US:WI:Business"] = banneredShield(shields["US:WI"], ["BUS"]);
-  shields["US:WI:Spur"] = banneredShield(shields["US:WI"], ["SPUR"]);
   [
     "Adams",
     "Ashland",
@@ -2969,10 +3299,9 @@ export function loadShields() {
         Color.shields.black
       ))
   );
-  shields["US:WI:Marquette:Truck"] = banneredShield(
-    shields["US:WI:Marquette"],
-    ["TRK"]
-  );
+  shields["US:WI:Marquette"].bannerMap = {
+    "US:WI:Marquette:Truck": ["TRK"],
+  };
   shields["US:WI:Rustic"] = {
     spriteBlank: "shield_us_wi_rustic",
     textColor: Color.shields.yellow,
@@ -2982,6 +3311,11 @@ export function loadShields() {
       top: 9,
       bottom: 4,
     },
+  };
+  // Frank Lloyd Wright Trail
+  shields["US:WI:FLWT"] = {
+    spriteBlank: "shield_us_wi_flwt",
+    notext: true,
   };
 
   // West Virginia
@@ -3038,6 +3372,17 @@ export function loadShields() {
 
   // SOUTH AMERICA
 
+  // Argentina
+  shields["AR:national"] = homePlateDownShield(
+    5,
+    Color.shields.white,
+    Color.shields.black
+  );
+  shields["AR:provincial"] = roundedRectShield(
+    Color.shields.white,
+    Color.shields.black
+  );
+
   // Chile
   shields["CL:national"] = {
     spriteBlank: ["shield_badge_2", "shield_badge_3"],
@@ -3068,6 +3413,80 @@ export function loadShields() {
       bottom: 7,
     },
   };
+
+  // Bolivia
+  shields["BO:fundamental"] = {
+    ...badgeShieldCrossbar,
+    colorDarken: Color.shields.green,
+    colorLighten: Color.shields.white,
+    textColor: Color.shields.white,
+  };
+
+  // Ecuador
+  shields["EC:primaria"] = {
+    ...usInterstateShield,
+  };
+  shields["EC:secundaria"] = {
+    spriteBlank: [
+      "shield_ec_secundaria_2",
+      "shield_ec_secundaria_3",
+      "shield_ec_secundaria_4",
+    ],
+    textColor: Color.shields.white,
+    padding: {
+      left: 4,
+      right: 4,
+      top: 5,
+      bottom: 5,
+    },
+  };
+
+  // Peru
+  shields["PE:national"] = {
+    spriteBlank: ["shield_pe_2", "shield_pe_3"],
+    textColor: Color.shields.black,
+    padding: {
+      left: 3,
+      right: 3,
+      top: 7,
+      bottom: 4,
+    },
+  };
+  [
+    "AM",
+    "AN",
+    "AP",
+    "AR",
+    "AY",
+    "CA",
+    "CU",
+    "HU",
+    "HV",
+    "IC",
+    "JU",
+    "LA",
+    "LI",
+    "LM",
+    "LO",
+    "MD",
+    "MO",
+    "PA",
+    "PI",
+    "PU",
+    "SM",
+    "TA",
+    "TU",
+    "UC",
+  ].forEach(
+    (department) =>
+      ([
+        shields[`PE:departmental:${department}`],
+        shields[`PE:rural:${department}`],
+      ] = [
+        escutcheonCrossbarShield,
+        pillShield(Color.shields.white, Color.shields.black),
+      ])
+  );
 
   // Uruguay
   shields["UY"] = homePlateDownShield(
@@ -3127,7 +3546,7 @@ export function loadShields() {
   // AFRICA
 
   // Algeria
-  shields["DZ:highway"] = shields["DZ:national"] = roundedRectShield(
+  shields["DZ:motorway"] = shields["DZ:national"] = roundedRectShield(
     Color.shields.red,
     Color.shields.white
   );
@@ -3148,13 +3567,63 @@ export function loadShields() {
     Color.shields.white
   );
 
+  // Morocco
+  shields["MA:A"] = roundedRectShield(
+    Color.shields.blue,
+    Color.shields.white,
+    Color.shields.white
+  );
+  shields["MA:RN"] = roundedRectShield(
+    Color.shields.red,
+    Color.shields.black,
+    Color.shields.white
+  );
+  shields["MA:RR"] = roundedRectShield(
+    Color.shields.yellow,
+    Color.shields.black,
+    Color.shields.black
+  );
+  shields["MA:RP"] = roundedRectShield(
+    Color.shields.white,
+    Color.shields.black,
+    Color.shields.black
+  );
+
   // Niger
   shields["NE:N-roads"] = roundedRectShield(
     Color.shields.red,
     Color.shields.white
   );
 
+  // South Africa
+  shields["za:national"] = pentagonUpShield(
+    6,
+    15,
+    Color.shields.blue,
+    Color.shields.white,
+    Color.shields.yellow,
+    0,
+    0
+  );
+
   // ASIA
+
+  // Mashreq
+  shields["Arab Mashreq International Road Network"] = {
+    spriteBlank: [
+      "shield_arab_mashreq_2",
+      "shield_arab_mashreq_3",
+      "shield_arab_mashreq_4",
+    ],
+    textLayout: textConstraint("ellipse"),
+    textColor: Color.shields.blue,
+    padding: {
+      left: 2,
+      right: 2,
+      top: 2,
+      bottom: 4,
+    },
+  };
 
   // Armenia
   shields["am:national"] = roundedRectShield(
@@ -3305,11 +3774,13 @@ export function loadShields() {
       top: 4,
       bottom: 2,
     },
+    bannerMap: {
+      "ID:toll": ["TOL"],
+    },
   };
-  shields["ID:toll"] = banneredShield(shields["ID:national"], ["TOL"]);
 
   // Iran
-  shields["ir:freeways"] = roundedRectShield(
+  shields["IR:freeway"] = roundedRectShield(
     Color.shields.blue,
     Color.shields.white
   );
@@ -3392,8 +3863,8 @@ export function loadShields() {
     padding: {
       left: 4,
       right: 4,
-      top: 6,
-      bottom: 4,
+      top: 7.5,
+      bottom: 3.5,
     },
   };
   shields["KR:national"] = ovalShield(
@@ -3402,14 +3873,141 @@ export function loadShields() {
     Color.shields.white,
     30
   );
+
+  shields["KR:42:Hongcheon"] =
+    shields["KR:45:Gochang"] =
+    shields["KR:48:Namhae"] =
+      roundedRectShield(
+        Color.shields.yellow,
+        Color.shields.white,
+        Color.shields.blue
+      );
+  shields["KR:27:Gunwi"] = shields["KR:45:Wanju"] = roundedRectShield(
+    Color.shields.yellow,
+    Color.shields.white,
+    Color.shields.blue,
+    30,
+    0
+  );
+
   shields["KR:local"] = roundedRectShield(
     Color.shields.yellow,
     Color.shields.white,
     Color.shields.blue
   );
 
+  [
+    "11",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "50",
+    "41:Gapyeong",
+    "41:Goyang",
+    "41:Gwacheon",
+    "41:Gwangmyeong",
+    "41:Gwangju",
+    "41:Guri",
+    "41:Gunpo",
+    "41:Gimpo",
+    "41:Namyangju",
+    "41:Dongducheon",
+    "41:Bucheon",
+    "41:Seongnam",
+    "41:Suwon",
+    "41:Siheung",
+    "41:Ansan",
+    "41:Anseong",
+    "41:Anyang",
+    "41:Yangju",
+    "41:Yeoju",
+    "41:Osan",
+    "41:Yongin",
+    "41:Uiwang",
+    "41:Uijeongbu",
+    "41:Icheon",
+    "41:Paju",
+    "41:Pyeongtaek",
+    "41:Pocheon",
+    "41:Hanam",
+    "41:Hwaseong",
+    "42:Gangneung",
+    "42:Donghae",
+    "42:Samcheok",
+    "42:Sokcho",
+    "42:Wonju",
+    "42:Chuncheon",
+    "42:Taebaek",
+    "43:Jechon",
+    "43:Cheongju",
+    "43:Chungju",
+    "44:Gyeryong",
+    "44:Gongju",
+    "44:Nonsan",
+    "44:Dangjin",
+    "44:Boryeong",
+    "44:Seosan",
+    "44:Asan",
+    "44:Cheonan",
+    "45:Gunsan",
+    "45:Gimje",
+    "45:Namwon",
+    "45:Iksan",
+    "45:Jeonju",
+    "45:Jeongeup",
+    "46:Gwangyang",
+    "46:Naju",
+    "46:Mokpo",
+    "46:Suncheon",
+    "46:Yeosu",
+    "47:Gyeongsan",
+    "47:Gyeongju",
+    "47:Gumi",
+    "47:Gimcheon",
+    "47:Mungyeong",
+    "47:Sangju",
+    "47:Andong",
+    "47:Yeongju",
+    "47:Yeongcheon",
+    "47:Pohang",
+    "48:Geoje",
+    "48:Gimhae",
+    "48:Miryang",
+    "48:Sacheon",
+    "48:Yangsan",
+    "48:Jinju",
+    "48:Changwon",
+    "48:Tongyeong",
+    "49:Jeju",
+    "49:Seogwipo",
+  ].forEach((city) => {
+    shields[`KR:${city}`] = {
+      spriteBlank: ["shield_kr_municipal", "shield_kr_municipal_4"],
+      textColor: Color.shields.blue,
+      padding: {
+        left: 4,
+        right: 4,
+        top: 4,
+        bottom: 4,
+      },
+    };
+    shields[`KR:${city}:expressway`] = {
+      spriteBlank: "shield_kr_municipal_motorway",
+      textColor: Color.shields.blue,
+      padding: {
+        left: 4,
+        right: 4,
+        top: 4,
+        bottom: 4,
+      },
+    };
+  });
+
   // Malaysia
-  shields["MY:E"] = shields["my:federal"] = hexagonVerticalShield(
+  shields["MY:expressway"] = shields["my:federal"] = hexagonVerticalShield(
     3,
     Color.shields.yellow,
     Color.shields.black,
@@ -3426,6 +4024,19 @@ export function loadShields() {
   shields["np:regional"] = roundedRectShield(
     Color.shields.white,
     Color.shields.black
+  );
+
+  // Oman
+  shields["OM:N-road"] = shields["Arab Mashreq International Road Network"];
+  shields["OM:A-road"] = circleShield(
+    Color.shields.white,
+    Color.shields.black,
+    Color.shields.blue
+  );
+  shields["OM:S-road"] = shields["OM:D-road"] = roundedRectShield(
+    Color.shields.white,
+    Color.shields.black,
+    Color.shields.blue
   );
 
   // Philippines
@@ -3472,6 +4083,12 @@ export function loadShields() {
     },
   };
 
+  // Singapore
+  shields["SG:expressway"] = roundedRectShield(
+    Color.shields.blue,
+    Color.shields.white
+  );
+
   // Turkey
   shields["TR:motorway"] = hexagonVerticalShield(
     2,
@@ -3509,11 +4126,11 @@ export function loadShields() {
   );
 
   // Vietnam
-  shields["vn:expressway"] = roundedRectShield(
+  shields["VN:expressway"] = roundedRectShield(
     Color.shields.yellow,
     Color.shields.black
   );
-  shields["vn:national"] = roundedRectShield(
+  shields["VN:national"] = roundedRectShield(
     Color.shields.white,
     Color.shields.black
   );
@@ -3522,6 +4139,16 @@ export function loadShields() {
   shields["e-road"] = roundedRectShield(
     Color.shields.green,
     Color.shields.white
+  );
+
+  // Albania
+  shields["AL:A"] = octagonVerticalShield(
+    2,
+    10,
+    Color.shields.green,
+    Color.shields.white,
+    Color.shields.white,
+    0
   );
 
   // Austria
@@ -3600,6 +4227,30 @@ export function loadShields() {
     Color.shields.white
   );
 
+  // Cyprus
+  shields["CY:motorway"] = hexagonVerticalShield(
+    2,
+    Color.shields.green,
+    Color.shields.yellow,
+    Color.shields.yellow,
+    0
+  );
+  shields["CY:B"] =
+    shields["CY:E"] =
+    shields["CY:F"] =
+      roundedRectShield(
+        Color.shields.blue,
+        Color.shields.yellow,
+        Color.shields.yellow
+      );
+
+  // Northern Cyprus
+  shields["CY:national"] = roundedRectShield(
+    Color.shields.blue,
+    Color.shields.white,
+    Color.shields.white
+  );
+
   // Czechia
   shields["CZ:national"] = roundedRectShield(
     Color.shields.red,
@@ -3627,6 +4278,14 @@ export function loadShields() {
     Color.shields.white
   );
 
+  // Faroe Islands
+  shields["FO"] = roundedRectShield(
+    Color.shields.white,
+    Color.shields.black,
+    Color.shields.black,
+    34
+  );
+
   // Finland
   // Valtatie/riksväg
   shields["fi:national"] = roundedRectShield(
@@ -3650,10 +4309,56 @@ export function loadShields() {
   );
 
   // France
-  shields["FR:A-road"] = shields["FR:N-road"] = roundedRectShield(
-    Color.shields.red,
-    Color.shields.white
+  // Autoroutes/national routes
+  shields["FR:A-road"] =
+    shields["FR:N-road"] =
+    shields["FR:971:N-road"] =
+    shields["FR:972:A-road"] =
+    shields["FR:972:N-road"] =
+    shields["FR:973:N-road"] =
+    shields["FR:974:N-road"] =
+    shields["FR:975:N-road"] =
+    shields["FR:976:N-road"] =
+    shields["FR:978:N-road"] =
+    shields["FR:986:RT-road"] =
+    shields["FR:987:RT-road"] =
+    shields["FR:988:VE-road"] =
+    shields["FR:988:RT-road"] =
+      roundedRectShield(Color.shields.red, Color.shields.white);
+  // Departmental routes
+  // compute list of French department INSEE codes, 01 through 95, inclusive
+  let departments = Array.from({ length: 95 }, (_, i) =>
+    (i + 1).toString().padStart(2, "0")
   );
+  [...departments, "971", "972", "973", "974", "976", "977", "978"].forEach(
+    (department) => {
+      shields[`FR:${department}:D-road`] = roundedRectShield(
+        Color.shields.yellow,
+        Color.shields.black
+      );
+    }
+  );
+  // Metropolitan routes
+  [
+    "06",
+    "21",
+    "31",
+    "34",
+    "37",
+    "42",
+    "44",
+    "54",
+    "57",
+    "59",
+    "63",
+    "67",
+    "69",
+  ].forEach((department) => {
+    shields[`FR:${department}:M-road`] = roundedRectShield(
+      Color.shields.blue,
+      Color.shields.white
+    );
+  });
 
   // Germany
   shields["DE:national"] = roundedRectShield(
@@ -3831,15 +4536,34 @@ export function loadShields() {
         Color.shields.white
       ))
   );
+  shields["NL:DR:Hunebed_Highway"] = {
+    spriteBlank: ["shield_nl_dr_hunebed"],
+    textColor: Color.shields.white,
+    padding: {
+      left: 4,
+      right: 4,
+      top: 6,
+      bottom: 4,
+    },
+  };
+
+  // Macedonia
+  shields["mk:national"] = hexagonVerticalShield(
+    3,
+    Color.shields.green,
+    Color.shields.white,
+    Color.shields.white,
+    0,
+    34
+  );
 
   // Poland
-  shields["pl:motorways"] = roundedRectShield(
+  shields["PL:expressway"] = shields["PL:motorway"] = roundedRectShield(
     Color.shields.red,
     Color.shields.white,
     Color.shields.white,
     34
   );
-  shields["pl:expressways"] = shields["pl:motorways"];
   shields["pl:national"] = roundedRectShield(
     Color.shields.red,
     Color.shields.white
@@ -3864,6 +4588,16 @@ export function loadShields() {
   shields["ru:national"] = roundedRectShield(
     Color.shields.blue,
     Color.shields.white
+  );
+
+  // Serbia
+  shields["RS:motorway"] = hexagonVerticalShield(
+    3,
+    Color.shields.green,
+    Color.shields.white,
+    Color.shields.white,
+    0,
+    34
   );
 
   // Sweden
@@ -4014,7 +4748,46 @@ export function loadShields() {
     Color.shields.white,
     Color.shields.black
   );
-  shields["NZ:WRR"] = circleShield(Color.shields.white, Color.shields.black);
+  shields["NZ:WRR"] = {
+    spriteBlank: "shield_nz_wrr",
+    notext: true,
+  };
+  shields["NZ:Touring:AH"] = {
+    spriteBlank: "shield_nz_ah",
+    notext: true,
+  };
+  shields["NZ:Touring:CNZWT"] = {
+    spriteBlank: "shield_nz_wine",
+    notext: true,
+  };
+  shields["NZ:Touring:MWT"] = {
+    spriteBlank: "shield_nz_wine",
+    notext: true,
+  };
+  shields["NZ:Touring:PCH"] = {
+    spriteBlank: "shield_nz_pch",
+    notext: true,
+  };
+  shields["NZ:Touring:SLH"] = {
+    spriteBlank: "shield_nz_slh",
+    notext: true,
+  };
+  shields["NZ:Touring:SSR"] = {
+    spriteBlank: "shield_nz_ssr",
+    notext: true,
+  };
+  shields["NZ:Touring:TCDH"] = {
+    spriteBlank: "shield_nz_tcdh",
+    notext: true,
+  };
+  shields["NZ:Touring:TEH"] = {
+    spriteBlank: "shield_nz_teh",
+    notext: true,
+  };
+  shields["NZ:Touring:VLH"] = {
+    spriteBlank: "shield_nz_vlh",
+    notext: true,
+  };
 
   return {
     networks: shields,
