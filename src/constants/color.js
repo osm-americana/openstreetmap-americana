@@ -4,6 +4,9 @@ export const backgroundFillTranslucent = `hsla(30, 44%, 96%, 0.8)`;
 export const bridgeFill = "hsl(30, 44%, 90%)";
 export const bridgeBackgroundFill = "hsl(30, 44%, 26%)";
 
+export const hillshadeShadow = "hsla(30, 14%, 63%, 1)";
+export const hillshadeHighlight = "hsla(30, 44%, 99%, 1)";
+
 export const waterFill = "hsl(211, 50%, 85%)";
 export const waterFillTranslucent = "hsla(211, 50%, 85%, 0.5)";
 export const waterIntermittentFill = "hsla(211, 60%, 85%, 0.3)";
@@ -18,13 +21,23 @@ export const hueBorderCasing = 281;
 export const border = "hsl(0, 2%, 47%)";
 export const borderCasing = `hsl(${hueBorderCasing}, 35%, 86%)`;
 
+//Greenspace colors
 export const parkFill = "hsl(136, 41%, 89%)";
+export const cemeteryFill = "hsl(80, 18%, 87%)";
+export const pitchFill = "hsl(136, 41%, 75%)";
 export const parkOutline = "hsla(136, 41%, 70%, 50%)";
+export const cemeteryOutline = "hsla(80, 23%, 62%, 45%)";
+export const pitchOutline = "hsla(136, 41%, 60%, 50%)";
 export const parkLabel = "hsl(136, 71%, 29%)";
 export const parkLabelHalo = "hsl(90, 27%, 94%)";
 
 export const aerialwayLine = "hsl(310, 41%, 59%)";
 export const aerialwayLabel = "hsl(310, 71%, 29%)";
+
+export const aboriginalFill = "hsl(34, 40%, 92%)";
+export const aboriginalOutline = "hsl(34, 40%, 80%)";
+export const aboriginalLabel = "hsl(34, 40%, 35%)";
+export const aboriginalLabelHalo = "hsl(34, 40%, 96%)";
 
 export const airportFill = "hsl(250, 41%, 95%)";
 export const airportOutline = "hsl(250, 41%, 79%)";
@@ -87,7 +100,7 @@ export const hue = {
 export const poi = {
   infrastructure: palette.blue,
   consumer: palette.texas_orange,
-  //outdoor:
+  outdoor: palette.green,
   attraction: palette.brown,
   airport: `hsl(${hue.airport}, 100%, 28%)`,
   transport: palette.mauve,
