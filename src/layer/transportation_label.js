@@ -1,19 +1,26 @@
 "use strict";
 
-import * as Label from "../constants/label.js";
+import { localizedNameInline } from "@americana/diplomat";
 import * as Color from "../constants/color.js";
 
 const classSelector = ["match", ["get", "class"]];
 
 const motorwayToTrunk = ["motorway", "trunk"];
 const motorwayToPrimary = [...motorwayToTrunk, "primary"];
+const motorwayToSecondary = [...motorwayToPrimary, "secondary"];
 const motorwayToTertiary = [
   ...motorwayToPrimary,
   "secondary",
   "tertiary",
   "busway",
 ];
-const motorwayToMinor = [...motorwayToTertiary, "minor"];
+const motorwayToMinor = [
+  ...motorwayToSecondary,
+  "tertiary",
+  "minor",
+  "busway",
+  "track",
+];
 const motorwayToService = [...motorwayToMinor, "service"];
 
 const majorConstruction = ["motorway_construction", "trunk_construction"];
@@ -40,12 +47,6 @@ export const label = {
       "aerialway",
       Color.aerialwayLabel,
       "#333",
-    ],
-    "text-halo-color": [
-      ...classSelector,
-      "ferry",
-      Color.waterFill,
-      Color.backgroundFill,
     ],
     "text-halo-color": [
       "step",
@@ -113,7 +114,7 @@ export const label = {
       ["literal", ["Americana-Italic"]],
       ["literal", ["Americana-Regular"]],
     ],
-    "text-field": [...Label.localizedNameInline],
+    "text-field": [...localizedNameInline],
     "text-max-angle": 20,
     "symbol-placement": "line",
     "text-size": [
