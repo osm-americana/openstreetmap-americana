@@ -357,9 +357,10 @@ export default class LegendControl {
   }
 
   /**
-   * Returns style properties resembling the given fill and line.
+   * Populates the given table cell with SVG elements depicting a swatch
+   * resembling the given fill and line.
    */
-  getSwatchStyle(fill, stroke) {
+  populateSwatchCell(cell, fill, stroke) {
     let fillColor =
       fill?.layer.paint["fill-color"] ||
       fill?.layer.paint["fill-extrusion-color"];
@@ -370,52 +371,54 @@ export default class LegendControl {
         (fillColor.g * 255) / opacity
       }, ${(fillColor.b * 255) / opacity}, ${opacity})`;
     }
-    let borderStyle = "solid";
+    let strokeColor =
+      stroke?.layer.paint["line-color"] || fillColor || "transparent";
+
+    // Round the stroke width up to one point to ensure legibility. Half of the
+    // stroke falls outside the rectangle and is clipped, so double it.
+    let lineWidth = Math.max(1 / PXR, stroke?.layer.paint["line-width"] ?? 1);
+
+    let svg = cell.querySelector("svg");
+    let rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    rect.setAttribute("width", "100%");
+    rect.setAttribute("height", "100%");
+    Object.assign(rect.style, {
+      fill: fillColor || "none",
+      stroke: strokeColor,
+      strokeDasharray: stroke && this.getDashArray(stroke)?.join(" "),
+      strokeWidth: lineWidth * 2,
+    });
+    svg.appendChild(rect);
+
     if (fill?.layer.paint["fill-extrusion-height"]) {
       // Assume the only fill extrusion layers are for buildings and that the
-      // height is fixed to a small value.
-      borderStyle = "outset";
-    }
-    return {
-      backgroundColor: fillColor,
-      borderColor:
-        stroke?.layer.paint["line-color"] || fillColor || "transparent",
-      borderStyle: borderStyle,
-      borderWidth: `${stroke?.layer.paint["line-width"] ?? 1}px`,
-      opacity: fill?.layer.paint["fill-extrusion-opacity"] ?? 1,
-    };
-  }
-
-  /**
-   * Populates the given table cell with a swatch resembling the given fill and
-   * line.
-   */
-  populateSwatchCell(cell, fill, stroke) {
-    let style = this.getSwatchStyle(fill, stroke);
-
-    let dashArray = stroke && this.getDashArray(stroke);
-    if (dashArray) {
-      // A CSS dashed border has no way to set the dash pattern, so draw the
-      // outline in SVG instead, like a line.
-      let rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-      rect.setAttribute("width", "100%");
-      rect.setAttribute("height", "100%");
-
-      // Round the stroke width up to one point to ensure legibility. Half of
-      // the stroke falls outside the rectangle and is clipped, so double it.
-      let lineWidth = Math.max(1 / PXR, stroke.layer.paint["line-width"] ?? 1);
-      Object.assign(rect.style, {
-        fill: "none",
-        stroke: style.borderColor,
-        strokeDasharray: dashArray.join(" "),
-        strokeWidth: lineWidth * 2,
-      });
-
-      cell.querySelector("svg").appendChild(rect);
-      style.borderStyle = "none";
+      // height is fixed to a small value. Highlight the top and left edges and
+      // shade the bottom and right edges, like a CSS outset border.
+      let highlight = `color-mix(in srgb, ${strokeColor}, white 90%)`;
+      let shade = `color-mix(in srgb, ${strokeColor}, black 39%)`;
+      for (let [color, x1, y1, x2, y2] of [
+        [highlight, "0%", "0%", "100%", "0%"],
+        [highlight, "0%", "0%", "0%", "100%"],
+        [shade, "0%", "100%", "100%", "100%"],
+        [shade, "100%", "0%", "100%", "100%"],
+      ]) {
+        let edge = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "line"
+        );
+        edge.setAttribute("x1", x1);
+        edge.setAttribute("y1", y1);
+        edge.setAttribute("x2", x2);
+        edge.setAttribute("y2", y2);
+        Object.assign(edge.style, {
+          stroke: color,
+          strokeWidth: lineWidth * 2,
+        });
+        svg.appendChild(edge);
+      }
     }
 
-    Object.assign(cell.style, style);
+    cell.style.opacity = fill?.layer.paint["fill-extrusion-opacity"] ?? 1;
   }
 
   /**
