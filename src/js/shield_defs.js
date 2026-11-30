@@ -1627,6 +1627,11 @@ export function loadShields() {
     },
   };
 
+  shields["US:MI:Pure_Michigan"] = {
+    spriteBlank: "shield_us_mi_pure_michigan",
+    notext: true,
+  };
+
   ["CR", "Benzie", "Gogebic", "Kalkaska", "Montcalm", "Roscommon"].forEach(
     (county) =>
       (shields[`US:MI:${county}`] = pentagonUpShield(
