@@ -3219,7 +3219,7 @@ export function loadShields() {
       "US:WI:Spur": ["SPUR"],
     },
     overrideByRef: {
-      "32": {
+      32: {
         spriteBlank: "shield_us_wi_32",
       },
     },
