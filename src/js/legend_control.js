@@ -255,10 +255,7 @@ export default class LegendControl {
     // feature.
     if (entry.fill) {
       let swatchCell = row.querySelector(".swatch");
-      Object.assign(
-        swatchCell.style,
-        this.getSwatchStyle(entry.fill, entry.stroke)
-      );
+      this.populateSwatchCell(swatchCell, entry.fill, entry.stroke);
     } else if (entry.lines) {
       let lineCell = row.querySelector(".line");
       this.populateLineCell(lineCell, entry.lines);
@@ -360,9 +357,10 @@ export default class LegendControl {
   }
 
   /**
-   * Returns style properties resembling the given fill and line.
+   * Populates the given table cell with SVG elements depicting a swatch
+   * resembling the given fill and line.
    */
-  getSwatchStyle(fill, stroke) {
+  populateSwatchCell(cell, fill, stroke) {
     let fillColor =
       fill?.layer.paint["fill-color"] ||
       fill?.layer.paint["fill-extrusion-color"];
@@ -373,23 +371,62 @@ export default class LegendControl {
         (fillColor.g * 255) / opacity
       }, ${(fillColor.b * 255) / opacity}, ${opacity})`;
     }
-    let borderStyle = "solid";
-    if (stroke?.layer.paint["line-dasharray"]) {
-      // Just give an idea of the outline being dashed.
-      borderStyle = "dashed";
-    } else if (fill?.layer.paint["fill-extrusion-height"]) {
-      // Assume the only fill extrusion layers are for buildings and that the
-      // height is fixed to a small value.
-      borderStyle = "outset";
-    }
-    return {
-      backgroundColor: fillColor,
-      borderColor:
-        stroke?.layer.paint["line-color"] || fillColor || "transparent",
-      borderStyle: borderStyle,
-      borderWidth: `${stroke?.layer.paint["line-width"] ?? 1}px`,
-      opacity: fill?.layer.paint["fill-extrusion-opacity"] ?? 1,
+    let strokeColor =
+      stroke?.layer.paint["line-color"] || fillColor || "transparent";
+
+    // Draw the outline only if the map draws one, with the width that MapLibre
+    // renders it at. Round the stroke width up to one point to ensure
+    // legibility. Half of the stroke falls outside the rectangle and is
+    // clipped, so double it.
+    let lineWidth = stroke
+      ? Math.max(1 / PXR, stroke.layer.paint["line-width"] ?? 1)
+      : 0;
+
+    let svg = cell.querySelector("svg");
+    let createRect = () => {
+      let rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      rect.setAttribute("width", "100%");
+      rect.setAttribute("height", "100%");
+      svg.appendChild(rect);
+      return rect;
     };
+
+    // Assume the only fill extrusion layers are for buildings. Suggest the
+    // extrusion's depth by overlaying the top face on a darker, offset copy,
+    // like a CSS outset border.
+    let depth = fill?.layer.paint["fill-extrusion-height"];
+    if (depth) {
+      Object.assign(createRect().style, {
+        fill: `color-mix(in srgb, ${fillColor}, black 39%)`,
+      });
+    }
+
+    let rect = createRect();
+    if (depth) {
+      rect.setAttribute("x", -depth);
+      rect.setAttribute("y", -depth);
+    }
+    Object.assign(rect.style, {
+      fill: fillColor || "none",
+      stroke: strokeColor,
+      strokeDasharray: stroke && this.getDashArray(stroke)?.join(" "),
+      strokeWidth: lineWidth * 2,
+    });
+
+    cell.style.opacity = fill?.layer.paint["fill-extrusion-opacity"] ?? 1;
+  }
+
+  /**
+   * Returns the given line feature's dash pattern in pixels, suitable for an
+   * SVG `stroke-dasharray`, or `undefined` if the line is solid.
+   */
+  getDashArray(feature) {
+    // line-dasharray is measured in multiples of line-width, whereas
+    // stroke-dasharray is measured in pixels.
+    let lineWidth = feature.layer.paint["line-width"] ?? 1;
+    return feature.layer.paint["line-dasharray"]?.from.map(
+      (d) => d * lineWidth
+    );
   }
 
   /**
@@ -414,12 +451,7 @@ export default class LegendControl {
       line.setAttribute("y2", `${height / 2}px`);
       line.setAttribute("x2", "100%");
 
-      // line-dasharray is measured in multiples of line-width, whereas
-      // stroke-dasharray is measured in pixels.
-      let simpleLineWidth = feature.layer.paint["line-width"] ?? 1;
-      let dashArray = feature.layer.paint["line-dasharray"]?.from.map(
-        (d) => d * simpleLineWidth
-      );
+      let dashArray = this.getDashArray(feature);
 
       let lineWidth = getLineWidth(feature);
       let gapWidth = feature.layer.paint["line-gap-width"];
