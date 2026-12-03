@@ -374,49 +374,44 @@ export default class LegendControl {
     let strokeColor =
       stroke?.layer.paint["line-color"] || fillColor || "transparent";
 
-    // Round the stroke width up to one point to ensure legibility. Half of the
-    // stroke falls outside the rectangle and is clipped, so double it.
-    let lineWidth = Math.max(1 / PXR, stroke?.layer.paint["line-width"] ?? 1);
+    // Draw the outline only if the map draws one, with the width that MapLibre
+    // renders it at. Round the stroke width up to one point to ensure
+    // legibility. Half of the stroke falls outside the rectangle and is
+    // clipped, so double it.
+    let lineWidth = stroke
+      ? Math.max(1 / PXR, stroke.layer.paint["line-width"] ?? 1)
+      : 0;
 
     let svg = cell.querySelector("svg");
-    let rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-    rect.setAttribute("width", "100%");
-    rect.setAttribute("height", "100%");
+    let createRect = () => {
+      let rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      rect.setAttribute("width", "100%");
+      rect.setAttribute("height", "100%");
+      svg.appendChild(rect);
+      return rect;
+    };
+
+    // Assume the only fill extrusion layers are for buildings. Suggest the
+    // extrusion's depth by overlaying the top face on a darker, offset copy,
+    // like a CSS outset border.
+    let depth = fill?.layer.paint["fill-extrusion-height"];
+    if (depth) {
+      Object.assign(createRect().style, {
+        fill: `color-mix(in srgb, ${fillColor}, black 39%)`,
+      });
+    }
+
+    let rect = createRect();
+    if (depth) {
+      rect.setAttribute("x", -depth);
+      rect.setAttribute("y", -depth);
+    }
     Object.assign(rect.style, {
       fill: fillColor || "none",
       stroke: strokeColor,
       strokeDasharray: stroke && this.getDashArray(stroke)?.join(" "),
       strokeWidth: lineWidth * 2,
     });
-    svg.appendChild(rect);
-
-    if (fill?.layer.paint["fill-extrusion-height"]) {
-      // Assume the only fill extrusion layers are for buildings and that the
-      // height is fixed to a small value. Highlight the top and left edges and
-      // shade the bottom and right edges, like a CSS outset border.
-      let highlight = `color-mix(in srgb, ${strokeColor}, white 90%)`;
-      let shade = `color-mix(in srgb, ${strokeColor}, black 39%)`;
-      for (let [color, x1, y1, x2, y2] of [
-        [highlight, "0%", "0%", "100%", "0%"],
-        [highlight, "0%", "0%", "0%", "100%"],
-        [shade, "0%", "100%", "100%", "100%"],
-        [shade, "100%", "0%", "100%", "100%"],
-      ]) {
-        let edge = document.createElementNS(
-          "http://www.w3.org/2000/svg",
-          "line"
-        );
-        edge.setAttribute("x1", x1);
-        edge.setAttribute("y1", y1);
-        edge.setAttribute("x2", x2);
-        edge.setAttribute("y2", y2);
-        Object.assign(edge.style, {
-          stroke: color,
-          strokeWidth: lineWidth * 2,
-        });
-        svg.appendChild(edge);
-      }
-    }
 
     cell.style.opacity = fill?.layer.paint["fill-extrusion-opacity"] ?? 1;
   }
