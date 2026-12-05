@@ -41,9 +41,16 @@ macOS doesn't include a default package manager, but Node.js and NPM can be inst
 
 #### Apple Silicon/ARM Macs
 
-Running the project natively on an Apple Silicon Mac is not currently possible due to
-[dependency issues][62]. However, it is possible to work around this by [running the
-project through Rosetta][63].
+The project runs natively on Apple Silicon Macs. Running it through Rosetta is no longer
+necessary since the dependency that lacked ARM binaries was removed ([#132][62]). The
+automated test builds run on macOS 15 on Apple Silicon.
+
+If `npm install` fails while building the `canvas` package, install its native
+dependencies via Homebrew and try again:
+
+```
+brew install pkg-config cairo pango libpng jpeg giflib pixman
+```
 
 ### Windows
 
@@ -68,7 +75,6 @@ sudo apt install nodejs
 [52]: https://nodejs.org
 [60]: https://docs.microsoft.com/en-us/windows/wsl/install-win10
 [62]: https://github.com/osm-americana/openstreetmap-americana/issues/132
-[63]: https://github.com/osm-americana/openstreetmap-americana/issues/132#issuecomment-1027274543
 
 ## Install project-level NPM dependencies
 
