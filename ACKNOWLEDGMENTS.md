@@ -8,7 +8,7 @@ The style is compatible with the [OpenMapTiles schema](https://openmaptiles.org/
 
 - **[OpenStreetMap](https://www.openstreetmap.org/)** – Basemap data, including most of the features that appear on the map. [Learn how to contribute to OSM](https://wiki.openstreetmap.org/wiki/Beginners'_guide).
 - **[Wikidata](https://www.wikidata.org/)** – More comprehensive translations of feature names. The translations come from [labels](https://www.wikidata.org/wiki/Help:Label) on the associated Wikidata item.
-- **[Natural Earth](https://www.naturalearthdata.com/)** – Oceans and large bodies of water, boundaries, and urbanized areas at low zoom levels.
+- **[Natural Earth](https://www.naturalearthdata.com/)** – Oceans, large bodies of water, and urbanized areas at low zoom levels.
 
 By default, the style is configured to load map tiles from the [OpenStreetMap U.S. Tileservice](https://tiles.openstreetmap.us/vector/openmaptiles/). The [tile server usage policy](https://tiles.openstreetmap.us/usage-policy/) describes the allowable usage of the tileset in any deployment of this software.
 
