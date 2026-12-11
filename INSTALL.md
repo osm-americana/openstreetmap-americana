@@ -41,9 +41,16 @@ macOS doesn't include a default package manager, but Node.js and NPM can be inst
 
 #### Apple Silicon/ARM Macs
 
-Running the project natively on an Apple Silicon Mac is not currently possible due to
-[dependency issues][62]. However, it is possible to work around this by [running the
-project through Rosetta][63].
+The project runs natively on Apple Silicon Macs. Running it through Rosetta is no longer
+necessary since the dependency that lacked ARM binaries was removed ([#132][62]). The
+automated test builds run on macOS 15 on Apple Silicon.
+
+If `npm install` fails while building the `canvas` package, install its native
+dependencies via Homebrew and try again:
+
+```
+brew install pkg-config cairo pango libpng jpeg giflib pixman
+```
 
 ### Windows
 
@@ -68,7 +75,6 @@ sudo apt install nodejs
 [52]: https://nodejs.org
 [60]: https://docs.microsoft.com/en-us/windows/wsl/install-win10
 [62]: https://github.com/osm-americana/openstreetmap-americana/issues/132
-[63]: https://github.com/osm-americana/openstreetmap-americana/issues/132#issuecomment-1027274543
 
 ## Install project-level NPM dependencies
 
@@ -89,27 +95,32 @@ and re-running `npm install`.
 
 ## Configuration file
 
-Environment specific settings go in the untracked file `config.js`. Copy from one of
-the templates in the configs/ folder `config.*.js` and rename it `config.js` in
-the src/ root. The variables in this file can then be changed without the risk of
-accidentally committing to the main repo. By default, the repository `config.js` points
-to a development tile server operated by the project maintainers. It is free to use
-for development purposes but service is not guaranteed.
+By default, `src/config.js` loads `src/configs/config.osmus.js`, which points to the
+[OpenStreetMap U.S. Tileservice](https://tiles.openstreetmap.us/vector/openmaptiles/).
+It is free to use for development purposes, subject to its
+[usage policy](https://tiles.openstreetmap.us/usage-policy/), but service is not guaranteed.
 
-You can create a new copy of the config file by running `npm run config`
+Environment-specific settings go in the untracked file `local.config.js` in the project
+root (alongside `package.json`). If this file exists, the build script uses it instead of
+the default configuration. Copy one of the templates in `src/configs/` to
+`local.config.js` and change the variables in it without the risk of accidentally
+committing them to the main repo.
+
+You can create a `local.config.js` based on the MapTiler template by running
+`npm run config`.
 
 ### MapTiler API key
 
 This project can use vector tiles provided by MapTiler.
 For this to work, you must create an account and obtain a free key from
 [MapTiler Cloud][20]. This key should be pasted into the `MAPTILER_KEY` variable of
-the `config.js` file.
+the `local.config.js` file.
 
 ### Custom OpenMapTiles URL
 
 For testing upcoming features of the [OpenMapTiles schema][21] or for fresher data than
 MapTiler Cloud provides, a custom vector tile url can be set in the `OPENMAPTILES_URL`
-variable of the `config.js` file. However, this requires setting up a custom OpenMapTiles
+variable of the `local.config.js` file. However, this requires setting up a custom OpenMapTiles
 server which is beyond the scope of this guide.
 
 [20]: https://cloud.maptiler.com/maps/
