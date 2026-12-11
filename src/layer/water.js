@@ -176,7 +176,7 @@ export const waterLabel = {
   type: "symbol",
   filter: ["all", ["==", ["geometry-type"], "LineString"]],
   source: "ohm",
-  "source-layer": "water_areas_centerlines",
+  "source-layer": "water_name",
   layout: {
     ...labelLayoutProperties,
     "text-size": [
