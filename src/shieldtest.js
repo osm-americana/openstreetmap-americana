@@ -256,7 +256,6 @@ let networks = [
 
   // With other numeral systems
   "IN:NE",
-  "SA:national",
 ];
 
 // Uncomment for a list of all supported networks.  This makes for a very long page.
