@@ -2,36 +2,35 @@
 
 import * as Color from "../constants/color.js";
 
-const trackSelect = ["==", ["get", "class"], "track"];
+const getBridge = ["coalesce", ["get", "bridge"], 0];
+const getTunnel = ["coalesce", ["get", "tunnel"], 0];
+const getFord = ["coalesce", ["get", "ford"], "no"];
+
+const trackSelect = ["==", ["get", "type"], "track"];
 const unpavedSelect = ["!=", ["get", "surface"], "paved"];
 const pavedSelect = ["==", ["get", "surface"], "paved"];
-const bridgeSelect = ["==", ["get", "brunnel"], "bridge"];
-const tunnelSelect = ["==", ["get", "brunnel"], "tunnel"];
-const fordSelect = ["==", ["get", "brunnel"], "ford"];
-const notFordSelect = ["!=", ["get", "brunnel"], "ford"];
-const notBridgeTunnelSelect = [
-  "!",
-  ["in", ["get", "brunnel"], ["literal", ["bridge", "tunnel"]]],
-];
+const bridgeSelect = ["==", getBridge, 1];
+const tunnelSelect = ["==", getTunnel, 1];
+const fordSelect = ["==", getFord, "yes"];
+const notFordSelect = ["!=", getFord, "yes"];
+const notBridgeTunnelSelect = ["==", 0, ["+", getBridge, getTunnel]];
 const opacity = ["interpolate", ["exponential", 1.2], ["zoom"], 11.9, 0, 14, 1];
-const getBrunnel = ["get", "brunnel"];
 const getLayer = ["coalesce", ["get", "layer"], 0];
 
 export const track = {
   id: "highway-track",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "transportation",
+  source: "ohm",
+  "source-layer": "transport_lines",
   filter: ["all", trackSelect, unpavedSelect, notBridgeTunnelSelect],
   minzoom: 12,
   layout: { "line-sort-key": getLayer },
   paint: {
     "line-color": [
-      "match",
-      getBrunnel,
-      "ford",
+      "case",
+      fordSelect,
       Color.waterLine,
-      "tunnel",
+      tunnelSelect,
       Color.trackTunnelStroke,
       Color.trackStroke,
     ],
@@ -55,8 +54,8 @@ export const track = {
 export const pavedTrack = {
   id: "highway-track-paved",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "transportation",
+  source: "ohm",
+  "source-layer": "transport_lines",
   filter: ["all", trackSelect, pavedSelect, notBridgeTunnelSelect],
   minzoom: 12,
   paint: {
@@ -68,8 +67,8 @@ export const pavedTrack = {
 export const trackBridge = {
   id: "highway-track-bridge",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "transportation",
+  source: "ohm",
+  "source-layer": "transport_lines",
   filter: ["all", trackSelect, unpavedSelect, bridgeSelect],
   minzoom: 12,
   paint: { ...track.paint },
@@ -78,8 +77,8 @@ export const trackBridge = {
 export const trackTunnel = {
   id: "highway-track-tunnel",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "transportation",
+  source: "ohm",
+  "source-layer": "transport_lines",
   filter: ["all", trackSelect, unpavedSelect, tunnelSelect],
   minzoom: 12,
   paint: { ...track.paint },
@@ -88,8 +87,8 @@ export const trackTunnel = {
 export const pavedTrackBridge = {
   id: "highway-track-paved-bridge",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "transportation",
+  source: "ohm",
+  "source-layer": "transport_lines",
   filter: ["all", trackSelect, pavedSelect, bridgeSelect],
   minzoom: 12,
   paint: { ...pavedTrack.paint },
@@ -98,8 +97,8 @@ export const pavedTrackBridge = {
 export const pavedTrackTunnel = {
   id: "highway-track-paved-tunnel",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "transportation",
+  source: "ohm",
+  "source-layer": "transport_lines",
   filter: ["all", trackSelect, pavedSelect, tunnelSelect],
   minzoom: 12,
   paint: { ...pavedTrack.paint },
@@ -109,8 +108,8 @@ export const pavedTrackTunnel = {
 export const bridgeCasing = {
   id: "track-bridge-casing",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "transportation",
+  source: "ohm",
+  "source-layer": "transport_lines",
   filter: ["all", bridgeSelect, trackSelect],
   minzoom: 13,
   layout: {
@@ -136,8 +135,8 @@ export const bridgeCasing = {
 export const bridgeFill = {
   id: "track-bridge-fill",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "transportation",
+  source: "ohm",
+  "source-layer": "transport_lines",
   filter: ["all", bridgeSelect, trackSelect],
   minzoom: 13,
   layout: {
