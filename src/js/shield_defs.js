@@ -4079,7 +4079,6 @@ export function loadShields() {
     spriteBlank: "shield_sa_national",
     textLayout: textConstraint("diamond"),
     textColor: Color.shields.black,
-    numberingSystem: "arab",
     padding: {
       left: 3,
       right: 2,
