@@ -4086,6 +4086,16 @@ export function loadShields() {
       bottom: 3,
     },
   };
+  shields["SA:JED"] = {
+    spriteBlank: ["shield_sa_jed"],
+    textColor: Color.shields.black,
+    padding: {
+      left: 4,
+      right: 4,
+      top: 6,
+      bottom: 4,
+    },
+  };
 
   // Singapore
   shields["SG:expressway"] = roundedRectShield(
