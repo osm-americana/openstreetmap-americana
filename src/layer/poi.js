@@ -164,6 +164,22 @@ var iconDefs = {
     color: Color.poi.attraction,
     description: "Museum",
   },
+  cinema: {
+    classes: {
+      cinema: ["cinema"],
+    },
+    sprite: "poi_film_projector",
+    color: Color.poi.attraction,
+    description: "Movie theater",
+  },
+  theater: {
+    classes: {
+      theatre: ["theatre"],
+    },
+    sprite: "poi_theater_masks",
+    color: Color.poi.attraction,
+    description: "Theater",
+  },
   parking: {
     classes: {
       parking: ["parking"],
@@ -413,6 +429,14 @@ var iconDefs = {
     color: Color.poi.infrastructure,
     description: "City hall",
   },
+  courthouse: {
+    classes: {
+      town_hall: ["courthouse"],
+    },
+    sprite: "poi_courthouse",
+    color: Color.poi.infrastructure,
+    description: "Courthouse",
+  },
 };
 
 function iconImageDefs() {
@@ -518,7 +542,10 @@ export const poi = {
             ],
             Color.poi.transport,
           ],
-          [[iconDefs.museum], Color.poi.attraction],
+          [
+            [iconDefs.museum, iconDefs.theater, iconDefs.cinema],
+            Color.poi.attraction,
+          ],
           [
             [
               iconDefs.hospital,
@@ -529,6 +556,7 @@ export const poi = {
               iconDefs.college,
               iconDefs.library,
               iconDefs.townhall,
+              iconDefs.courthouse,
               iconDefs.post_office,
               iconDefs.pow_christian,
               iconDefs.pow_buddhist,
@@ -592,6 +620,8 @@ export const poi = {
               iconDefs.hospital,
               iconDefs.library,
               iconDefs.museum,
+              iconDefs.theater,
+              iconDefs.cinema,
               iconDefs.police,
               iconDefs.fuel,
               iconDefs.post_office,
@@ -609,6 +639,7 @@ export const poi = {
               iconDefs.charging_station,
               iconDefs.railway_stop,
               iconDefs.townhall,
+              iconDefs.courthouse,
             ],
             15,
           ],
