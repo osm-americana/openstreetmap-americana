@@ -37,35 +37,35 @@ program
   )
   .addOption(
     new Option(
-      "-ss1, --spritesheet-1x-size",
+      "--ss1, --spritesheet-1x-size",
       "size of 1x sprite sheet"
     ).conflicts("allJson")
   )
   .addOption(
     new Option(
-      "-ss2, --spritesheet-2x-size",
+      "--ss2, --spritesheet-2x-size",
       "size of 2x sprite sheet"
     ).conflicts("allJson")
   )
   .addOption(
-    new Option("-sh, --shield-json-size", "size of ShieldJSON").conflicts(
+    new Option("--sh, --shield-json-size", "size of ShieldJSON").conflicts(
       "allJson"
     )
   )
   .addOption(
     new Option(
-      "-gsh, --gzip-shield-json-size",
+      "--gsh, --gzip-shield-json-size",
       "gzip compressed size of ShieldJSON"
     ).conflicts("allJson")
   )
   .addOption(
     new Option(
-      "-gs, --gzip-style-size",
+      "--gs, --gzip-style-size",
       "gzip compressed size of style"
     ).conflicts("allJson")
   )
   .addOption(new Option("-j, --all-json", "output all stats in JSON"))
-  .addOption(new Option("-pp, --pretty", "pretty-print JSON output"))
+  .addOption(new Option("--pp, --pretty", "pretty-print JSON output"))
   .addOption(
     new Option(
       "-d, --directory <dir>",
