@@ -1627,6 +1627,11 @@ export function loadShields() {
     },
   };
 
+  shields["US:MI:Pure_Michigan"] = {
+    spriteBlank: "shield_us_mi_pure_michigan",
+    notext: true,
+  };
+
   ["CR", "Benzie", "Gogebic", "Kalkaska", "Montcalm", "Roscommon"].forEach(
     (county) =>
       (shields[`US:MI:${county}`] = pentagonUpShield(
@@ -4066,6 +4071,29 @@ export function loadShields() {
       right: 2,
       top: 2,
       bottom: 7,
+    },
+  };
+
+  // Saudi Arabia
+  shields["SA:national"] = {
+    spriteBlank: "shield_sa_national",
+    textLayout: textConstraint("diamond"),
+    textColor: Color.shields.black,
+    padding: {
+      left: 3,
+      right: 2,
+      top: 4,
+      bottom: 3,
+    },
+  };
+  shields["SA:JED"] = {
+    spriteBlank: ["shield_sa_jed"],
+    textColor: Color.shields.black,
+    padding: {
+      left: 4,
+      right: 4,
+      top: 6,
+      bottom: 4,
     },
   };
 

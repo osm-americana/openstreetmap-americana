@@ -243,6 +243,12 @@
       "doc_url": "https://openmaptiles.org/schema/#surface"
     },
     {
+      "key": "surface",
+      "object_types": ["way"],
+      "description": "Track roads have a two-track line pattern that is dashed if unpaved and solid if paved.",
+      "doc_url": "https://openmaptiles.org/schema/#transportation"
+    },
+    {
       "key": "iata",
       "object_types": ["node", "area"],
       "description": "Airports at low zoom levels are labeled by their IATA codes.",
@@ -414,6 +420,20 @@
       "value": "trunk",
       "object_types": ["way"],
       "description": "Major roads under construction have a dotted line pattern and a more prominent color.",
+      "doc_url": "https://openmaptiles.org/schema/#transportation"
+    },
+    {
+      "key": "highway",
+      "value": "track",
+      "object_types": ["way"],
+      "description": "Track roads have a two-track line pattern that is dashed if unpaved and solid if paved.",
+      "doc_url": "https://openmaptiles.org/schema/#transportation"
+    },
+    {
+      "key": "ford",
+      "value": "yes",
+      "object_types": ["way"],
+      "description": "A track road with a ford blends in with the waterway it crosses.",
       "doc_url": "https://openmaptiles.org/schema/#transportation"
     },
     {
@@ -687,11 +707,35 @@
     },
     {
       "key": "amenity",
+      "value": "courthouse",
+      "object_types": ["node", "area"],
+      "description": "Courthouses are marked by an icon representing the scales of justice.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_courthouse.svg"
+    },
+    {
+      "key": "amenity",
       "value": "post_office",
       "object_types": ["node", "area"],
       "description": "Post offices are marked by an icon representing an envelope.",
       "doc_url": "https://openmaptiles.org/schema/#poi",
       "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_envelope.svg"
+    },
+    {
+      "key": "amenity",
+      "value": "theatre",
+      "object_types": ["node", "area"],
+      "description": "Theaters are marked by an icon representing the drama masks.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_theater_masks.svg"
+    },
+    {
+      "key": "amenity",
+      "value": "cinema",
+      "object_types": ["node", "area"],
+      "description": "Movie theaters are marked by an icon representing a film projector.",
+      "doc_url": "https://openmaptiles.org/schema/#poi",
+      "icon_url": "https://raw.githubusercontent.com/osm-americana/openstreetmap-americana/main/icons/poi_film_projector.svg"
     },
     {
       "key": "tourism",
