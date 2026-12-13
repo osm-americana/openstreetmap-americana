@@ -211,7 +211,7 @@ export const bridgeSpacer = {
     "all",
     ["==", ["get", "brunnel"], "bridge"],
     ["in", ["geometry-type"], ["literal", ["LineString"]]],
-    ["!=", ["get", "oneway"], 1],
+    ["!", ["in", ["get", "oneway"], ["literal", [1, -1]]]],
   ],
   paint: {
     "icon-opacity": 0,

@@ -4,7 +4,7 @@
 const highwaySelector = ["match", ["get", "class"]];
 const baseFilter = [
   "all",
-  ["==", ["get", "oneway"], 1],
+  ["in", ["get", "oneway"], ["literal", [1, -1]]],
   ["!=", ["get", "ramp"], 1],
   [
     "in",
@@ -67,6 +67,8 @@ export const surface = {
         [...highwaySelector, "motorway", "oneway_white", "oneway_black"],
       ],
     ],
+    // oneway=-1 means traffic runs against the direction of the line geometry
+    "icon-rotate": ["match", ["get", "oneway"], -1, 180, 0],
     visibility: "visible",
     "icon-padding": 2,
     "symbol-spacing": [
