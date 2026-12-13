@@ -5,15 +5,15 @@ import type { LayerSpecification } from "@maplibre/maplibre-gl-style-spec";
 
 const program = new Command();
 program
-  .option("-pp, --pretty", "pretty-print JSON output")
+  .option("--pp, --pretty", "pretty-print JSON output")
   .addOption(
     new Option(
-      "-pg, --print-group <group prefix>",
+      "--pg, --print-group <group prefix>",
       "print a list of the layers in a group"
     ).conflicts("printLayer")
   )
-  .option("-pl, --print-layer <layer id>", "print the JSON of a layer")
-  .option("-loc, --locales <locale1 locale2...>", "language codes", ["mul"]);
+  .option("--pl, --print-layer <layer id>", "print the JSON of a layer")
+  .option("--loc, --locales <locale1 locale2...>", "language codes", ["mul"]);
 program.parse(process.argv);
 
 const opts: OptionValues = program.opts();
