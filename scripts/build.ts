@@ -28,6 +28,7 @@ const buildWith = async (
     [
       "index.html",
       "bare_map.html",
+      "embed_example.html",
       "shieldtest.html",
       "favicon.ico",
       "fonts.css",

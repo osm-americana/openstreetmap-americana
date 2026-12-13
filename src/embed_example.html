@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Embed Americana in a Web page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css"
+    />
+    <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+  </head>
+  <body>
+    <h1>Where we are</h1>
+    <div id="map" style="width: 100%; height: 400px"></div>
+    <script>
+      // Americana's prebuilt MapLibre stylesheet. No API key is needed.
+      const map = new maplibregl.Map({
+        container: "map",
+        style: "https://americanamap.org/style.json",
+        center: [-122.4194, 37.7749], // [longitude, latitude]
+        zoom: 12,
+      });
+      new maplibregl.Marker().setLngLat([-122.4194, 37.7749]).addTo(map);
+    </script>
+  </body>
+</html>
