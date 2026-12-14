@@ -164,10 +164,14 @@ export const shield = {
     ],
   },
   filter: [
-    "any",
-    ...orderedRouteAttributes.map((a) => ["has", `route_road_1_${a}`]),
-    ...orderedRouteAttributes
-      .filter((a) => a.endsWith("_wikidata"))
-      .map((a) => ["has", `route_road_1_${a.replace(/_wikidata$/, "")}`]),
+    "all",
+    ["!=", ["get", "highway"], "proposed"],
+    [
+      "any",
+      ...orderedRouteAttributes.map((a) => ["has", `route_road_1_${a}`]),
+      ...orderedRouteAttributes
+        .filter((a) => a.endsWith("_wikidata"))
+        .map((a) => ["has", `route_road_1_${a.replace(/_wikidata$/, "")}`]),
+    ],
   ],
 };
