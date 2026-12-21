@@ -31,6 +31,11 @@ as an introductory "why" paragraph (at a minimum). Agent-generated
 explanation must be clearly noted as such with an `## Agent summary`
 heading or similar.
 
+Do not add agent attribution like "🤖 Generated with Claude Code" to PR
+descriptions. PR descriptions mix human-written text with an agent summary under
+the `## Agent summary` heading, so a footer suggesting the whole description was
+generated would be misleading.
+
 Humans must test the map themselves in a real browser, zooming in
 and out on areas that contain relevant features. It is not
 sufficient for a headless render to grab static screen shots as
