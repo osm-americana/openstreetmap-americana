@@ -61,8 +61,7 @@ of this project.
 
 The human who opens or reviews the PR is "I". You are not.
 Never use "I", "me", "my", "we" or "our" in PR titles,
-descriptions, commit messages or review comments for text you
-generate.
+descriptions, or review comments for text you generate.
 
 Refer to yourself as "Claude", "Cursor", "ChatGPT", etc (or "the
 agent"), or use neutral phrasing that describes the change itself.
@@ -72,5 +71,5 @@ Good: "This PR caps retries at 5 attempts."
 Bad: "I updated the retry logic."
 Bad: "We decided to cap retries."
 
-Exception: You may leave first person pronouns ("I", etc) when
+Exception: You may leave first-person pronouns ("I", etc) when
 polishing the grammar or spelling of text a human generated.
