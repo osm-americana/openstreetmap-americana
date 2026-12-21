@@ -46,7 +46,7 @@
   "devDependencies": {
     "@basemaps/sprites": "^8.0.0",
     "@mapbox/vector-tile": "^3.0.0",
-    "@maplibre/maplibre-gl-style-spec": "^26.1.0",
+    "@maplibre/maplibre-gl-style-spec": "^26.11.0",
     "@playwright/test": "^1.65.2",
     "@types/benchmark": "^2.1.5",
     "@types/chai": "^5.2.3",
