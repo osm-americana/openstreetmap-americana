@@ -1,5 +1,18 @@
 # Agent Development Guide
 
+## Commits
+
+If you are helping a human draft commits, group work into logical units where
+each commit is related to a single fix or change. Avoid grouping multiple fixes
+or features into a single commit.
+
+Do not add "Co-Authored-By:" trailers or other agent attribution to commit
+messages. The agent is a tool for the human to utilize and the human is
+responsible for the content of the commit. Any AI writing in commit messages
+should use neutral or imperative phrasing, e.g. "Cap retries at 5 attempts",
+without naming the agent. Never use first-person pronouns like "I" to refer to
+the agent.
+
 ## Issues and Pull Requests
 
 Agents must not open issues or pull requests autonomously. A human
