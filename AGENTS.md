@@ -44,6 +44,7 @@ grammar, but do not write any of the three parts for them. An
 `## Agent summary` section may describe the diff, but it does not replace
 the human's description. If the human declines to write a full
 description, do not open the PR.
+Do not open a PR with placeholder or empty human sections to be filled in later.
 
 Agent-generated explanation must be clearly noted as such with an
 `## Agent summary` heading or similar.
