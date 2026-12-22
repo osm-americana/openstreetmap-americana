@@ -18,10 +18,10 @@ Some general guidelines:
 - This style operates on the principle of consensus. Maintainers should ensure that changes represent a broad consensus within the American mapping community.
 - Maintainers are also responsible to ensure that this principle of consensus does not cause stagnation or inaction. Contributor time is valuable; accepting the responsibility of being a maintainer means committing to responding to issues and PRs on a reasonable timeline that encourages community participation.
 
-Agent usage:
+AI Agent / LLM usage:
 
-- Agents may be used to help you (a human) draft changes. You (the human) are
-  the responsible party and must review and understand any changes drafted by
+- AI agents (a.k.a. LLMs) may be used to help you (a human) draft changes. You (the human)
+  are the responsible party and must review and understand any changes drafted by
   agents you direct.
 - Humans testing of the map in a real browser is required. Don't rely on your
   agent's tests of the results as there is much visual nuance in the zoom behavior.
