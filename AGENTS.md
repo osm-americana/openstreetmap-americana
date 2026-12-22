@@ -21,6 +21,11 @@ must approve and oversee issue and pull-request creation.
 Agents creating a pull request MUST open it in draft mode. Only a
 human can mark a pull request as ready for review.
 
+To facilitate human review, keep the scope of PRs narrow and avoid incorporating
+unrelated changes into a single PR. For example, a PR that is adding a new
+shield definition should not make changes to highway lines, points of interest
+icons, or development environment settings.
+
 ### Human understanding, testing, and discussion is required
 
 While agents may do their own testing and summarize their results,
