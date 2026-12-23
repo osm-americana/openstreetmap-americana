@@ -4103,6 +4103,16 @@ export function loadShields() {
     Color.shields.white
   );
 
+  // Thailand
+  shields["TH:national"] = roundedRectShield(
+    Color.shields.white,
+    Color.shields.black
+  );
+  shields["TH:rural"] = roundedRectShield(
+    Color.shields.blue,
+    Color.shields.yellow
+  );
+
   // Turkey
   shields["TR:motorway"] = hexagonVerticalShield(
     2,
