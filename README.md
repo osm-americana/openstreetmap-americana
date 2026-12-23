@@ -59,6 +59,12 @@ The same caveats apply if you set up a simple MapLibre map using this JSON file.
 
 These plugins are compatible with any MapLibre style. Install them on your Web page to lend your map an Americana level of sophistication.
 
+### Embed a map in your Web page
+
+To put a simple “here’s where we are” map on your own Web site, you only need a single HTML file. See the [embedding example](https://americanamap.org/embed_example.html) ([source](src/embed_example.html)): save it, change `center` and `zoom` to your location, and open it in a browser or paste the relevant parts into an existing page. You don’t need an API key. Keep the attribution control that MapLibre adds to the corner of the map.
+
+This is the simple setup described above, so route shields and some point of interest icons are missing and labels are in the local language. Add the plugins listed above to get the full Americana look. Before you publish the page, read the [tile server usage policy](https://tiles.openstreetmap.us/usage-policy/) in the next paragraph, which limits use to non-commercial sites and requires attribution.
+
 The map’s contents come from tiles that conform to the [OpenMapTiles schema](https://openmaptiles.org/schema/). The default configuration uses tiles hosted by the [OpenStreetMap U.S. Tileservice](https://tiles.openstreetmap.us/vector/openmaptiles/). The [tile server usage policy](https://tiles.openstreetmap.us/usage-policy/) describes the allowable usage of this tileset. Compatible tilesets are also available from several commercial hosts. Alternatively, you can [set up your own tile server](INSTALL.md#running-your-own-tile-server) on cloud infrastructure at relatively modest cost.
 
 ## It takes a village
