@@ -3223,6 +3223,11 @@ export function loadShields() {
       "US:WI:Business": ["BUS"],
       "US:WI:Spur": ["SPUR"],
     },
+    overrideByRef: {
+      32: {
+        spriteBlank: "shield_us_wi_32",
+      },
+    },
   };
   [
     "Adams",
