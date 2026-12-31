@@ -112,6 +112,13 @@ export function loadShields() {
   };
 
   // NORTH AMERICA
+
+  // Pan-American Highway
+  let panamShield = {
+    spriteBlank: "shield_panam",
+    notext: true,
+  };
+
   shields["GLCT"] = {
     notext: true,
     overrideByRef: {
@@ -649,6 +656,7 @@ export function loadShields() {
 
   // Panama
   shields["PA:national"] = badgeShieldCrossbar;
+  shields["PA:Panam"] = panamShield;
 
   // United States
 
@@ -3408,6 +3416,7 @@ export function loadShields() {
     Color.shields.white,
     Color.shields.black
   );
+  shields["AR:Panam"] = panamShield;
 
   // Chile
   shields["CL:national"] = {
@@ -3421,6 +3430,10 @@ export function loadShields() {
     },
     colorLighten: Color.shields.white,
     colorDarken: Color.shields.green,
+  };
+  shields["CL:Panam"] = {
+    spriteBlank: "shield_cl_panam",
+    notext: true,
   };
   shields["CL:regional"] = roundedRectShield(
     Color.shields.green,
@@ -3439,6 +3452,7 @@ export function loadShields() {
       bottom: 7,
     },
   };
+  shields["CO:Panam"] = panamShield;
 
   // Bolivia
   shields["BO:fundamental"] = {
@@ -3477,6 +3491,10 @@ export function loadShields() {
       top: 7,
       bottom: 4,
     },
+  };
+  shields["PE:Panam"] = {
+    spriteBlank: "shield_pe_panam",
+    notext: true,
   };
   [
     "AM",
