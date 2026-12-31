@@ -4295,6 +4295,20 @@ export function loadShields() {
     34
   );
 
+  // Denmark
+  shields["DK:national"] = roundedRectShield(
+    Color.shields.yellow,
+    Color.shields.black,
+    Color.shields.black,
+    34
+  );
+  shields["DK:regional"] = roundedRectShield(
+    Color.shields.white,
+    Color.shields.black,
+    Color.shields.black,
+    34
+  );
+
   // Estonia
   shields["ee:national"] = roundedRectShield(
     Color.shields.red,
