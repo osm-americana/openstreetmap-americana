@@ -1021,9 +1021,14 @@ export function loadShields() {
     },
     overrideByRef: {
       980: {
+        spriteBlank: "shield_us_ar_airport",
         textColor: Color.shields.white,
-        colorLighten: Color.shields.white,
-        colorDarken: Color.shields.blue,
+        padding: {
+          left: 4,
+          right: 4,
+          top: 10,
+          bottom: 2,
+        },
       },
     },
   };
