@@ -6,7 +6,7 @@ The technology stack for this style can be summarized below:
 
 <img src="doc-img/architecture.drawio.svg" alt="Americana technology stack" />
 
-Route shields are rendered on demand at runtime using the [Americana Shield Generator](https://github.com/osm-americana/maplibre-gl-shields/) plugin, which is [available on NPM](https://www.npmjs.com/package/@americana/maplibre-shield-generator).
+Route shields are rendered on demand at runtime using the [Americana Shield Generator](https://github.com/osm-americana/trailblazer/) plugin, which is [available on NPM](https://www.npmjs.com/package/@americana/maplibre-shield-generator).
 
 Automatic label localization is powered by the [Diplomat](https://github.com/osm-americana/diplomat/) plugin, which is also [available on NPM](https://www.npmjs.com/package/@americana/diplomat).
 
