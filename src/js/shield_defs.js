@@ -1818,6 +1818,13 @@ export function loadShields() {
         ))
     )
   );
+  ["Lake", "Saint_Louis"].forEach(
+    (county) =>
+      (shields[`US:MN:${county}:UT`] = banneredShield(
+        roundedRectShield(Color.shields.white, Color.shields.black),
+        ["UT"]
+      ))
+  );
   shields[`US:MN:Hennepin:Park_Access`] = trapezoidDownShield(
     10,
     Color.shields.brown,
