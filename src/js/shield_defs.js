@@ -731,6 +731,7 @@ export function loadShields() {
       bottom: 7,
     },
   };
+  shields["US:Leech_Lake"] = shields["US:BIA"];
 
   // Department of Energy: see California
   // National Park Service
