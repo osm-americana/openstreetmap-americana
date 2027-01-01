@@ -721,7 +721,7 @@ export function loadShields() {
 
   // Bureau of Indian Affairs
   shields["US:BIA"] = {
-    spriteBlank: "shield_us_bia",
+    spriteBlank: ["shield_us_bia_2", "shield_us_bia_3", "shield_us_bia_4"],
     textColor: Color.shields.black,
     textLayout: textConstraint("ellipse"),
     padding: {
@@ -1021,9 +1021,14 @@ export function loadShields() {
     },
     overrideByRef: {
       980: {
+        spriteBlank: "shield_us_ar_airport",
         textColor: Color.shields.white,
-        colorLighten: Color.shields.white,
-        colorDarken: Color.shields.blue,
+        padding: {
+          left: 4,
+          right: 4,
+          top: 10,
+          bottom: 2,
+        },
       },
     },
   };

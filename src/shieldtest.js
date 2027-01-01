@@ -341,6 +341,10 @@ const iterShields = function* () {
     refs: ["LMCT"],
   };
   yield {
+    network: "US:AR",
+    refs: ["980"],
+  };
+  yield {
     network: "US:PA:Turnpike",
     refs: [""],
   };
