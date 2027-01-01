@@ -2492,6 +2492,9 @@ export function loadShields() {
   shields["US:OH:Byway"] = {
     notext: true,
     overrideByRef: {
+      GSB: {
+        spriteBlank: "shield_us_oh_byway_gsb",
+      },
       JAB: {
         spriteBlank: "shield_us_oh_byway_jab",
       },
