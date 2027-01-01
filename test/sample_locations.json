@@ -111,5 +111,13 @@
       "width": 400,
       "height": 400
     }
+  },
+  {
+    "location": "12.6/-33.97913/18.45106",
+    "name": "cape_town_m3",
+    "viewport": {
+      "width": 400,
+      "height": 400
+    }
   }
 ]

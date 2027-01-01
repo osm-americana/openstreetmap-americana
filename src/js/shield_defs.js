@@ -3631,6 +3631,11 @@ export function loadShields() {
     0,
     0
   );
+  shields["za:capetown"] = roundedRectShield(
+    Color.shields.green,
+    Color.shields.white,
+    Color.shields.yellow
+  );
 
   // ASIA
 
