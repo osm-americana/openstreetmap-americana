@@ -4042,6 +4042,9 @@ export function loadShields() {
     34
   );
 
+  // Myanmar
+  shields["MM:expressway"] = usInterstateShield;
+
   // Nepal
   shields["np:national"] = roundedRectShield(
     Color.shields.green,
