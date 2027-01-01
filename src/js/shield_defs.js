@@ -827,6 +827,12 @@ export function loadShields() {
     notext: true,
   };
 
+  // Yellowstone Trail
+  shields["US:Yellowstone"] = {
+    spriteBlank: "shield_us_yellowstone",
+    notext: true,
+  };
+
   // Native Sovereign Nations
 
   // Navajo Nation
