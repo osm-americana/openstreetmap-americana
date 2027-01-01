@@ -2611,6 +2611,16 @@ export function loadShields() {
       bottom: 2,
     },
   };
+  shields["US:OH:MEG"] = {
+    spriteBlank: ["shield_us_oh_meg"],
+    textColor: Color.shields.black,
+    padding: {
+      left: 2,
+      right: 4,
+      top: 1,
+      bottom: 6,
+    },
+  };
   shields["US:OH:SCI"] = {
     spriteBlank: ["shield_us_oh_sci_2", "shield_us_oh_sci_3"],
     textColor: Color.shields.black,

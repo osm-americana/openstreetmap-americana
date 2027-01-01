@@ -201,6 +201,7 @@ let networks = [
 
   "US:OH",
   "US:OH:ASD",
+  "US:OH:MEG",
   "US:OH:SCI",
   "US:OH:TUS:Salem",
   "US:WA",
