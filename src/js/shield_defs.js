@@ -2489,6 +2489,14 @@ export function loadShields() {
     spriteBlank: "shield_us_oh_turnpike",
     notext: true,
   };
+  shields["US:OH:Byway"] = {
+    notext: true,
+    overrideByRef: {
+      WSB: {
+        spriteBlank: "shield_us_oh_byway_wsb",
+      },
+    },
+  };
   shields["US:OH:OEC"] = {
     spriteBlank: "shield_us_oh_oec",
     notext: true,
